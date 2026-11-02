@@ -2147,6 +2147,7 @@ body[data-dark] #alBody tr.al-sub td{background:#101822}
 .hp-n.closed{background:var(--ok-bg);color:#1B7A4E}
 .hp-n.none{background:var(--sf2);color:var(--muted);border:1px solid var(--line)}
 .hp-n.rev{background:#E8F0FE;color:#1A4FBF}
+.hp-n.done{background:#2E9E6B;color:#fff}
 .hp-empty{padding:40px 24px;text-align:center;color:var(--muted);font-size:12.5px;background:var(--sf);
   border:1px solid var(--line2);border-radius:4px}
 
@@ -2174,6 +2175,78 @@ body[data-dark] #alBody tr.al-sub td{background:#101822}
 .hp-meta .h{font-size:10.5px;color:var(--muted);margin-top:3px;display:flex;align-items:center;gap:5px}
 .hp-meta .m.lock{grid-column:span 2}
 @media (max-width:560px){.hp-meta .m.lock{grid-column:auto}}
+/* ── the manager's reports ──────────────────────────────────────────────── */
+.rp-opts{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.rp-opts .lbl{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.rp-sel{height:31px;padding:0 10px;border:1px solid var(--line2);border-radius:4px;background:var(--sf);font-size:12px;
+  font-weight:700;color:var(--navy);max-width:260px}
+.rp-tbl{border-radius:4px;border:1px solid var(--line2);margin-top:14px}
+table.dt.rp-ho td,table.dt.rp-hm td{vertical-align:top}
+table.dt.rp-po thead th,table.dt.rp-ho thead th,table.dt.rp-hm thead th{white-space:normal;line-height:1.3;cursor:default;vertical-align:bottom}
+table.dt.rp-po tbody tr{cursor:default}
+table.dt.rp-ho td .tag,table.dt.rp-hm td .tag{white-space:nowrap}
+table.dt th.r,table.dt td.r{text-align:right}
+table.dt th.c,table.dt td.c{text-align:center}
+table.dt td.mono,.rp-tbl .mono{font-family:var(--mono);font-size:11.5px;word-break:break-all}
+table.dt td.mono.nw{word-break:normal;white-space:nowrap}
+table.dt td small{color:var(--muted);font-weight:500}
+.rp-sub{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.4}
+.rp-in{width:100%;height:30px;padding:0 8px;border:1px solid transparent;border-radius:4px;background:transparent;
+  font-size:12px;font-weight:600;color:var(--navy)}
+.rp-in:hover{border-color:var(--line2)}
+.rp-in:focus{outline:none;border-color:var(--blue);background:var(--sf)}
+.rp-ta{display:block;width:100%;min-height:30px;padding:6px 8px;border:1px solid var(--line2);border-radius:4px;background:var(--sf);
+  font-size:12px;line-height:1.4;resize:none;overflow:hidden;color:var(--ink)}
+.rp-ta:focus{outline:none;border-color:var(--blue)}
+table.dt.rp-po tfoot td{position:sticky;bottom:0;background:#EFF4F9;font-weight:800;padding:10px 12px;color:var(--navy);
+  border-top:1px solid var(--line2)}
+table.dt tr.un td{color:var(--muted)}
+.rp-on{display:inline-block;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:10px;white-space:nowrap}
+.rp-on.ok{background:var(--ok-bg);color:#1B7A4E}
+.rp-on.tr{background:var(--warn-bg);color:#9A6414}
+.rp-on.ven{background:var(--dang-bg);color:#B42318}
+.rp-nil{color:#A5B1BE;font-size:11.5px}
+table.dt td.rp-done{text-align:center;background:var(--ok-bg) !important;color:#1B7A4E;font-weight:800;letter-spacing:.06em;font-size:11px}
+table.dt td.rp-empty{text-align:center;color:var(--muted);padding:28px 12px;cursor:default}
+.rp-note{margin-top:12px;font-size:12px;color:var(--muted)}
+.rp-note.warn{background:var(--warn-bg);border:1px solid rgba(217,146,46,.35);color:#7A5210;padding:9px 13px;border-radius:4px}
+.rp-note .lnk{border:none;background:none;color:var(--blue);font-weight:700;cursor:pointer;font-size:12px;padding:0 0 0 4px}
+.rp-how{margin-top:14px;background:var(--sf);border:1px solid var(--line2);border-radius:4px}
+.rp-how summary{cursor:pointer;padding:10px 14px;font-size:12px;font-weight:700;color:var(--navy)}
+.rp-how dl{display:grid;grid-template-columns:200px 1fr;gap:6px 14px;padding:4px 14px 14px;font-size:12px;line-height:1.5}
+.rp-how dt{font-weight:700;color:var(--ink)}
+.rp-how dd{color:var(--muted)}
+.rp-ven .rp-vg{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px;padding:4px 14px 14px}
+.rp-ven label{display:grid;grid-template-columns:1fr;gap:3px;font-size:12px}
+.rp-ven label small{color:var(--muted);font-size:10.5px;padding-left:2px}
+.rp-ven .rp-in{border-color:var(--line2);background:var(--sf)}
+.rp-types summary b{color:var(--blue)}
+.rp-tb{display:flex;gap:8px;padding:2px 14px 8px}
+.rp-tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:2px 14px;padding:0 14px 14px}
+.rp-tg label{display:grid;grid-template-columns:18px 78px 1fr auto;align-items:center;gap:8px;font-size:12px;padding:4px 6px;border-radius:4px;cursor:pointer}
+.rp-tg label:hover{background:var(--sf2)}
+.rp-tg .d{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rp-tg .n{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+body[data-dark] table.dt.rp-po tfoot td{background:#1B2638}
+@media (max-width:700px){.rp-how dl{grid-template-columns:1fr}}
+
+/* the engineer's own mark that the equipment's engineering is done */
+.hp-donebar{display:flex;align-items:flex-start;gap:12px;margin-top:12px;padding:11px 14px;border:1px solid var(--line);
+  border-radius:4px;background:var(--sf2);cursor:pointer;transition:background .16s,border-color .16s}
+.hp-donebar:hover{border-color:var(--line2)}
+.hp-donebar input{position:absolute;opacity:0;width:1px;height:1px}
+.hp-donebar .sw{flex:none;position:relative;width:36px;height:20px;border-radius:10px;background:#C3CCD6;margin-top:1px;
+  transition:background .18s}
+.hp-donebar .sw::after{content:'';position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;
+  box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s var(--ease)}
+.hp-donebar.on{background:var(--ok-bg);border-color:rgba(46,158,107,.4)}
+.hp-donebar.on .sw{background:var(--ok)}
+.hp-donebar.on .sw::after{transform:translateX(16px)}
+.hp-donebar input:focus-visible+.sw{outline:2px solid var(--blue);outline-offset:2px}
+.hp-donebar .tx{font-size:12.5px;color:var(--ink);line-height:1.45}
+.hp-donebar .tx b{color:var(--navy)}
+.hp-donebar .tx small{display:block;font-size:11px;color:var(--muted);margin-top:1px}
+body[data-dark] .hp-donebar.on{background:rgba(46,158,107,.14)}
 
 .hp-ed{margin-top:14px;background:var(--sf);border:1px solid var(--line2);border-radius:4px;overflow:hidden}
 .hp-ed-h{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}
@@ -2810,6 +2883,47 @@ body[data-dark] .tu-li.on{background:#16243B}
 .tm-ring.on{opacity:1}
 .tm-fadein{animation:tmFade .45s ease both}
 @keyframes tmFade{from{opacity:0;transform:translateY(10px) scale(.99)}to{opacity:1;transform:none}}
+/* the manager's reports */
+.tm-opts{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.tm-opts .lb{font-size:8.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#5C6B7A}
+.tm-sg{display:inline-flex;border:1px solid #D3DBE6;border-radius:4px;overflow:hidden;background:#fff}
+.tm-sg span{padding:5px 9px;font-size:9.5px;font-weight:700;color:#5C6B7A;transition:background .3s,color .3s}
+.tm-sg span+span{border-left:1px solid #D3DBE6}
+.tm-sg span.on{background:#0B2545;color:#fff}
+.tm-rt{background:#fff;border:1px solid #D3DBE6;border-radius:6px;overflow:hidden;font-size:9.5px}
+.tm-rt .r{display:grid;align-items:center;gap:7px;padding:0 9px;min-height:28px;border-bottom:1px solid #EEF1F4}
+.tm-rt .r.h{min-height:22px;background:#F6F9FC;font-size:7.8px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#5C6B7A}
+.tm-rt .r:last-child{border-bottom:0}
+.tm-rt .r.tot{background:#EFF4F9;font-weight:800;color:#0B2545}
+.tm-in{display:flex;align-items:center;height:20px;padding:0 6px;border:1px solid #D3DBE6;border-radius:4px;font-weight:600;color:#0B2545;
+  white-space:nowrap;overflow:hidden;font-size:9px;transition:border-color .3s,box-shadow .3s}
+.tm-in.focus{border-color:#2563EB;box-shadow:0 0 0 2px rgba(37,99,235,.15)}
+.tm-in .ph{color:#A5B1BE;font-weight:500}
+.tm-st{display:inline-block;font-size:8px;font-weight:800;padding:2px 6px;border-radius:8px;white-space:nowrap}
+.tm-st.o{background:#FDF3E2;color:#9A6414}.tm-st.c{background:#E7F6EE;color:#1B7A4E}.tm-st.v{background:#FDECEA;color:#B42318}
+.tm-types{background:#fff;border:1px solid #D3DBE6;border-radius:6px;padding:7px 10px;margin-bottom:8px;font-size:10px;font-weight:700;color:#0B2545}
+.tm-types .g{display:none;grid-template-columns:repeat(4,1fr);gap:4px 12px;margin-top:7px;font-weight:500}
+.tm-types.on .g{display:grid;animation:tmFade .35s ease both}
+.tm-types .g span{display:flex;gap:6px;align-items:center}
+.tm-types .g i{width:10px;height:10px;border-radius:2px;border:1px solid #9AA7B4}
+.tm-types .g i.k{background:#2563EB;border-color:#2563EB}
+.tm-mxd{grid-column:4 / span 8;text-align:center;background:#E7F6EE;color:#1B7A4E;font-weight:800;letter-spacing:.06em;font-size:9px;padding:5px 0;border-radius:4px}
+.tm-xg{display:grid;font-size:8.5px}
+.tm-xg>div{min-height:22px;border-right:1px solid #E3E8EE;border-bottom:1px solid #E3E8EE;padding:2px 5px;display:flex;align-items:center;justify-content:center;
+  text-align:center;overflow:hidden;line-height:1.25}
+.tm-xg>div.h{background:#F2F2F2;font-weight:800;font-size:7.5px;min-height:30px}
+.tm-xg>div.g2{background:#D9EAD3}.tm-xg>div.g3{background:#92D050}
+.tm-xg>div.c{background:#E7F6EE;color:#1B7A4E;font-weight:800}.tm-xg>div.v{background:#FDECEA;color:#B42318;font-weight:800}
+.tm-xg>div.o{background:#FDF3E2;color:#9A6414;font-weight:800}
+.tm-xg>div.red{color:#C00000;justify-content:flex-start;text-align:left}
+.tm-xg>div.dn{background:#92D050;font-weight:800;letter-spacing:.06em}
+.tm-done{display:flex;align-items:center;gap:10px;background:#F6F9FC;border:1px solid #E4E9F0;border-radius:6px;padding:9px 12px;margin-top:10px;
+  font-size:10.5px;transition:background .3s,border-color .3s}
+.tm-done .sw{width:30px;height:17px;border-radius:9px;background:#C3CCD6;position:relative;transition:background .3s;flex:none}
+.tm-done .sw::after{content:'';position:absolute;left:2px;top:2px;width:13px;height:13px;border-radius:50%;background:#fff;transition:transform .3s}
+.tm-done.on{background:#E7F6EE;border-color:rgba(46,158,107,.4)}
+.tm-done.on .sw{background:#2E9E6B}
+.tm-done.on .sw::after{transform:translateX(13px)}
 @media (prefers-reduced-motion:reduce){
   .tm-cur,.tm-ring,.tm-file,.tm-sel .nm,.tm-load i{transition:none}
   .tm-fadein,.tm-dlg,.tm-ol,.tu-hint.new::after,.tu-pill.new::after,.tm-match .arw{animation:none}
@@ -3648,6 +3762,22 @@ body[data-dark] .tu-li.on{background:#16243B}
     <button class="btn btn-g" onclick="vdrPreset('critflag')">Preset · use the CRITICAL-CRIT flag</button>
     <button class="btn btn-g" onclick="vdrPreset('gacal')">Preset · GA + calculations only</button>
   </div>
+  <div class="foot"></div>
+</div></div>
+
+<!-- 7b ── THE MANAGER'S REPORTS ─────────────────────────────────────────────
+     PO status by engineer, the project handover master list and the hold
+     point matrix: one screen, drawn for whichever of them was opened. -->
+<div class="screen" id="sc-rpt"><div class="wrap">
+  <div class="pagebar">
+    <button class="pb-back" onclick="goHome()" title="Back to home" aria-label="Back to home">&#8592;</button>
+    <div class="pb-t"><span id="rpTitle">Report</span></div>
+    <div class="pb-sp"></div>
+    <button type="button" class="tu-pill" id="rpTut" data-tut="rpo"></button>
+    <div class="pb-scope" id="rpScope"></div>
+    <button class="btn btn-p btn-s" onclick="rptDownload()">&#10515; Download as Excel</button>
+  </div>
+  <div id="rpBody"></div>
   <div class="foot"></div>
 </div></div>
 
@@ -7802,6 +7932,625 @@ function parseMonth(t){
   return null;
 }
 
+/* ═══ THE MANAGER'S REPORTS ═════════════════════════════════════════════════
+   Three reports the team used to put together by hand, written here from the
+   same document model as everything else:
+     · PO status by engineer — per engineer and purchase order, the equipment
+       they hold and how many of its documents are still to be approved;
+     · the project handover master list — every document, open or closed, who
+       it is waiting on and why;
+     · the hold point matrix — the equipment of every GA drawing against the
+       departments, with what each department is holding it on.
+   They can look across every purchase order of the originator department, not
+   only the one open.  Each order is modelled with the very functions the
+   purchase order screen uses, so a figure here and the same figure on the
+   workload page cannot disagree.
+   What eGesDoc does not know — remarks, the short name people use for a
+   vendor, priorities and NCRs — is typed here or left for the reader.  It is
+   never guessed.
+   ═══════════════════════════════════════════════════════════════════════════ */
+const RPT_DONE = 'REVIEWED WITHOUT COMMENTS';
+const RP = { view:null, cache:null, scope:{po:'all', ho:'po', hm:'po'}, who:'', openOnly:false, openPos:true, withUn:false };
+
+/* The purchase orders the originator department raised, in order. */
+function deptPos(){
+  const seen=new Set();
+  (S.rows||[]).forEach(a=>{ if((sv(a,'ORIGINATOR DEPARTMENT')||'(blank)')===S.dep){ const po=sv(a,'PURCHASE ORDER'); if(po) seen.add(po); } });
+  return [...seen].sort();
+}
+
+/* Work as though po were the purchase order open, with every document type in
+   play, and put everything back afterwards. */
+function withPo(po, fn){
+  const keep={po:S.po, docs:S.docs, poDesc:S.poDesc, vendor:S.vendor, inc:S.inc}, ix=EIX, ixk=EIX_KEY;
+  try{
+    if(po!==S.po){
+      const desc=poDescOf(po), docs=buildDocs(S, po, S.dep, S.disc);
+      S.po=po; S.docs=docs; S.poDesc=desc; S.vendor=vendorName(docs);
+    }
+    S.inc={A:null,B:null}; EIX=null; EIX_KEY='';
+    return fn();
+  } finally {
+    S.po=keep.po; S.docs=keep.docs; S.poDesc=keep.poDesc; S.vendor=keep.vendor; S.inc=keep.inc;
+    EIX=ix; EIX_KEY=ixk;
+  }
+}
+
+/* Everything the three reports need from one purchase order. */
+const CLIP_PLAT = t => /PLATFORM|LADDER/.test(t) && /CLEAT|CLIP/.test(t);
+const CLIP_PIPE = t => /\bPIPE|PIPING/.test(t) && /CLEAT|CLIP/.test(t);
+function rptPo(po){
+  return withPo(po, ()=>{
+    /* who holds what: equipment counted once however many identical tags it
+       has, documents on the same rule as the workload page */
+    const eng={};
+    const E=w=>(eng[w]=eng[w]||{who:w, fam:0, tags:[], held:0, pend:0});
+    engTags().forEach(t=>{
+      if(t.twinOf || t.tag==='(no tag)' || isNA(t.who)) return;
+      const e=E(t.who||''); e.fam++; e.tags.push(t.twins? t.twins.join('/') : t.tag);
+    });
+    engDocs().forEach(d=>{
+      const w=docWhoOf(d); if(isNA(w)) return;
+      const e=E(w||''); e.held++; if(String(d.status).toUpperCase()!==RPT_DONE) e.pend++;
+    });
+    /* every document this discipline originates and reviews, open or closed —
+       an as-built revision comes in for information only, and the drawing is
+       still one the discipline reviewed; void ones are not documents any more */
+    const hand=S.docs.filter(d=>(d.myRole==='review-org' || d.everReviewOrg) &&
+                                String(d.status).toUpperCase()!=='VOID').map(d=>{
+      const w=docWhoOf(d);
+      return { d, who: isNA(w)? ENG_NA : w, hold: isGA(d)? holdOf(d) : null };
+    });
+    /* the GA drawings, with the clip drawings that sit on the same equipment */
+    const onTag={};
+    S.docs.forEach(d=>splitTags(d.xref).forEach(t=>{ (onTag[t]=onTag[t]||[]).push(d); }));
+    const ga=gaDocs().map(d=>{
+      const e=holdOf(d), near=[...new Set(splitTags(d.xref).flatMap(t=>onTag[t]||[]))];
+      const T=x=>String(x.title||'').toUpperCase();
+      return { d, e, who:holdWho(d,e), pts:livePts(e), done:!!(e&&e.done),
+               plat:near.find(x=>CLIP_PLAT(T(x)))||null, pipe:near.find(x=>CLIP_PIPE(T(x)))||null };
+    });
+    return { po, desc:S.poDesc||'', vendor:S.vendor||'', eng, hand, ga, req:(S.eng.req||{})[po]||'' };
+  });
+}
+
+/* The models, built once per visit to a report — every order of the
+   department takes a moment on a large register, so it is shown. */
+async function rptModels(pos){
+  RP.cache=RP.cache||{};
+  const need=pos.filter(po=>!RP.cache[po]);
+  const show=need.length>2;
+  if(show){ wrShow('Reading every purchase order', need.length+' purchase orders raised by '+S.dep+'.'); await yieldPaint(); }
+  for(let i=0;i<need.length;i++){
+    RP.cache[need[i]]=rptPo(need[i]);
+    if(show){ wrStep('Purchase order '+need[i], (i+1)/need.length*100); await yieldPaint(); }
+  }
+  if(show){ wrStep('Done.',100); setTimeout(wrHide,300); }
+  return pos.map(po=>RP.cache[po]);
+}
+
+/* ── what the reader types: kept in this browser, per project ─────────────── */
+const RPT_KEY='vdt.rpt.v1';
+let RPT_MEM=null;                         // read once, kept in step with every write
+function rptStore(){
+  if(RPT_MEM) return RPT_MEM;
+  try{ RPT_MEM=JSON.parse(localStorage.getItem(RPT_KEY))||{}; }catch(e){ RPT_MEM={}; }
+  return RPT_MEM;
+}
+function rptPut(kind, key, v){
+  const o=rptStore(); o[kind]=o[kind]||{};
+  const k=String((S.meta&&S.meta.project)||'')+'\u0001'+key;
+  if(String(v||'').trim()) o[kind][k]=v; else delete o[kind][k];
+  try{ localStorage.setItem(RPT_KEY, JSON.stringify(o)); }catch(e){}
+}
+function rptGet(kind, key){
+  const o=rptStore()[kind]||{};
+  return o[String((S.meta&&S.meta.project)||'')+'\u0001'+key];
+}
+/* "BERGAMA ENDUSTRI URUNLERI SANAYI VE TICARET ANONIM SIRKETI" → "Bergama",
+   "JIANGSU SUNPOWER HEAT EXCHANGER & PRESSURE VESSEL CO., LTD." → "Jiangsu
+   Sunpower": a first guess at the name people use, which the reader can
+   change and which is then remembered. */
+function vendorBrief(n){
+  let s=String(n||'').replace(/^[A-Z]?\d{3,}\s*-\s*/,'').trim();
+  const cut=s.search(/\s(ENDUSTRI|ENDÜSTRI|URUNLERI|SANAYI|SANAYİ|VE\s|TICARET|ANONIM|HEAT\s|CO[.,]|CO\s|CO$|LTD|LIMITED|A\.\s?S\b|A\.S\.?$|S\.?L\.?$|S\.?A\.?$|SPA$|GMBH|INC\b|INTERNATIONAL|CHEMTEC|PRESSURE\s|IMALAT|CELIK|BOMBE)/i);
+  if(cut>0) s=s.slice(0,cut);
+  s=s.replace(/[\s,.;:&-]+$/,'').split(/\s+/).slice(0,3).join(' ');
+  return s.split(' ').map(w=> w.length<=3 && /^[A-Z&]+$/.test(w) ? w
+    : w.charAt(0)+w.slice(1).toLowerCase()).join(' ');
+}
+/* kept per vendor, not per order: one name typed for Bergama serves every
+   Bergama purchase order */
+const rptVendor = (po, full) => { const v=rptGet('vendor',full||po); return v!=null? v : vendorBrief(full); };
+
+/* ── the screen all three share ─────────────────────────────────────────── */
+const RPT_META = {
+  po:{ t:'PO status by engineer', tut:'rpo', file:'PO_Status_Report' },
+  ho:{ t:'Project handover master list', tut:'rho', file:'Handover_Master_List' },
+  hm:{ t:'Hold point matrix', tut:'rhm', file:'Hold_Point_Matrix' }
+};
+async function openRpt(view){
+  if(!S.docs || !S.docs.length) return alert('Choose a purchase order first.');
+  RP.view=view; RP.cache=null;
+  const M=RPT_META[view];
+  crumbApp(M.t);
+  $('rpTitle').textContent=M.t;
+  $('rpTut').dataset.tut=M.tut;
+  if(typeof tuPaintHints==='function') tuPaintHints();
+  $('rpScope').innerHTML=`<span class="v">${esc(S.po)}</span>`+vendChip(30)+`<span class="v">${esc(S.dep)}</span>`;
+  $('rpBody').innerHTML='';
+  go('rpt');
+  await renderRpt();
+}
+window.openRpt=openRpt;
+
+/* the purchase orders a scope covers */
+function rptScopePos(sc){ return sc==='po' ? [S.po] : deptPos(); }
+
+async function renderRpt(){
+  const v=RP.view;
+  if(v==='po') return renderRptPo();
+  if(v==='ho') return renderRptHo();
+  if(v==='hm') return renderRptHm();
+}
+function rptSeg(id, cur, opts){
+  return `<div class="tl-seg" id="${id}" role="group">${opts.map(([k,t])=>
+    `<button type="button" data-v="${esc(k)}" class="${k===cur?'on':''}">${esc(t)}</button>`).join('')}</div>`;
+}
+function rptWire(id, fn){
+  const g=$(id); if(!g) return;
+  g.querySelectorAll('button').forEach(b=>b.onclick=()=>fn(b.dataset.v));
+}
+const kpi = (n,l,cls) => `<div class="m ${cls||''}"><div class="n">${typeof n==='number'? n.toLocaleString() : esc(n)}</div><div class="l">${esc(l)}</div></div>`;
+const RPT_ALL = () => 'Every purchase order of '+S.dep;
+
+/* ═══ 1 · PO STATUS BY ENGINEER ═════════════════════════════════════════════
+   One row per engineer and purchase order: the equipment they hold, the
+   documents on it still to be approved, and whether the order is closed for
+   them.  "Pending approval" is every document they hold that has not come
+   back reviewed without comments — the same count as their workload. */
+function poStatusRows(models){
+  const rows=[];
+  models.forEach(m=>Object.values(m.eng).forEach(e=>{
+    if(!e.fam && !e.held) return;
+    if(!e.who && !RP.withUn) return;
+    rows.push({ who:e.who||'(not assigned)', un:!e.who, po:m.po, desc:m.desc, vendorFull:m.vendor,
+                vendor:rptVendor(m.po, m.vendor), fam:e.fam, held:e.held, pend:e.pend, tags:e.tags,
+                status: e.pend? 'OPEN' : 'CLOSED', remark: rptGet('remark', m.po+'|'+(e.who||'')) || '' });
+  }));
+  return rows.sort((a,b)=>(a.un-b.un) || a.who.localeCompare(b.who) || a.po.localeCompare(b.po));
+}
+async function renderRptPo(){
+  const sc=RP.scope.po;
+  const models=await rptModels(rptScopePos(sc));
+  if(RP.view!=='po') return;
+  const rows=poStatusRows(models);
+  const unN=models.reduce((n,m)=>n+((m.eng['']&&m.eng[''].fam)||0),0);
+  const pend=rows.reduce((n,r)=>n+r.pend,0), eng=new Set(rows.filter(r=>!r.un).map(r=>r.who));
+  const openPo=new Set(rows.filter(r=>r.pend).map(r=>r.po));
+  $('rpBody').innerHTML=`
+    <div class="rp-opts">
+      <span class="lbl">Purchase orders</span>${rptSeg('rpSc', sc, [['all',RPT_ALL()],['po','This purchase order — '+S.po]])}
+      <button class="chip${RP.withUn?' on':''}" id="rpUn" title="Equipment with nobody assigned to it">Include equipment nobody holds${unN?' ('+unN+')':''}</button>
+    </div>
+    <div class="wk-head">${kpi(eng.size,'engineers')}${kpi(new Set(rows.map(r=>r.po)).size,'purchase orders')}
+      ${kpi(openPo.size,'still open',openPo.size?'warn':'')}${kpi(pend,'documents pending approval',pend?'warn':'')}</div>
+    ${unN && !RP.withUn? `<div class="rp-note warn">${unN} piece${unN===1?'':'s'} of equipment ${unN===1?'has':'have'} nobody assigned —
+      they are left out of the report. <button class="lnk" onclick="openAssign('tags')">Assign engineers</button></div>` : ''}
+    <div class="dt-wrap rp-tbl"><div class="dt-scroll" style="max-height:64vh"><table class="dt rp-po">
+      <colgroup><col style="width:190px"><col style="width:112px"><col style="width:150px"><col style="width:96px">
+        <col style="width:170px"><col style="width:90px"><col style="width:112px"><col></colgroup>
+      <thead><tr><th>Responsible</th><th>PO number</th><th>PO description</th><th class="r">Equipment</th>
+        <th>Vendor</th><th>PO status</th><th class="r">Pending approval</th><th>Remarks</th></tr></thead>
+      <tbody>${rows.length? rows.map((r,i)=>`<tr class="${r.un?'un':''}">
+        <td><b>${esc(r.who)}</b></td><td class="mono">${esc(r.po)}</td><td>${esc(r.desc)}</td>
+        <td class="r" title="${esc(r.tags.join(', '))}">${r.fam}</td>
+        <td><input class="rp-in" data-ven="${esc(r.vendorFull||r.po)}" value="${esc(r.vendor)}" title="${esc(r.vendorFull)} — type the name the report should use"
+          aria-label="Vendor name for ${esc(r.po)}"></td>
+        <td><span class="tag ${r.pend?'warn':'ok'}">${r.status}</span></td>
+        <td class="r"><b>${r.pend||'–'}</b><small> of ${r.held}</small></td>
+        <td><textarea class="rp-ta" rows="1" data-k="${esc(r.po+'|'+(r.un?'':r.who))}" placeholder="Add a remark"
+          aria-label="Remark for ${esc(r.who)} on ${esc(r.po)}">${esc(r.remark)}</textarea></td></tr>`).join('')
+      : `<tr><td colspan="8" class="rp-empty">No engineer holds equipment on ${sc==='po'?'this purchase order':'these purchase orders'} yet.</td></tr>`}</tbody>
+      ${rows.length?`<tfoot><tr><td colspan="6" class="r">TOTAL</td><td class="r"><b>${pend}</b></td><td></td></tr></tfoot>`:''}
+    </table></div></div>
+    ${rptHow([
+      ['Number of equipment','the equipment tags they hold on that order — identical equipment, sharing every document, counts once.'],
+      ['Pending approval','the documents they hold that have not come back <b>reviewed without comments</b> — the same documents their workload counts.'],
+      ['PO status','<b>CLOSED</b> once nothing they hold is pending, otherwise <b>OPEN</b>.'],
+      ['Vendor and remarks','typed here and kept in this browser, so next week starts from them.']])}`;
+  rptWire('rpSc', v=>{ RP.scope.po=v; renderRptPo(); });
+  $('rpUn').onclick=()=>{ RP.withUn=!RP.withUn; renderRptPo(); };
+  rptWireInputs();
+  RP.dl=()=>exportPoStatus(rows);
+}
+function rptWireInputs(){
+  $('rpBody').querySelectorAll('.rp-in[data-ven]').forEach(inp=>inp.oninput=()=>{
+    rptPut('vendor', inp.dataset.ven, inp.value);
+    /* the same vendor is on every row of each of its orders */
+    $('rpBody').querySelectorAll(`.rp-in[data-ven="${CSS.escape(inp.dataset.ven)}"]`).forEach(o=>{ if(o!==inp) o.value=inp.value; });
+  });
+  $('rpBody').querySelectorAll('.rp-ta').forEach(ta=>{ growTA(ta);
+    ta.oninput=()=>{ rptPut('remark', ta.dataset.k, ta.value); growTA(ta); }; });
+}
+function rptHow(lines){
+  return `<details class="rp-how"><summary>How the figures are worked out</summary><dl>${
+    lines.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${v}</dd>`).join('')}</dl></details>`;
+}
+
+/* ── shared by the workbooks ─────────────────────────────────────────────── */
+const XB = c => ({style:'thin', color:{rgb:c||'000000'}});
+const XBOX = (c,w) => { const b={style:w||'thin', color:{rgb:c||'000000'}}; return {top:b,bottom:b,left:b,right:b}; };
+function xput(ws, r, c, st, v){
+  const k=XLSX.utils.encode_cell({r,c});
+  if(v!==undefined) ws[k]= typeof v==='number' ? {t:'n', v} : {t:'s', v:String(v==null?'':v)};
+  if(!ws[k]) ws[k]={t:'s', v:''};
+  ws[k].s=st;
+}
+const xname = s => String(s).replace(/[\\\/\?\*\[\]:]/g,' ').trim().slice(0,31) || 'Sheet';
+function xuniq(wb, nm){ let n=xname(nm), i=2; while(wb.SheetNames.indexOf(n)>=0) n=xname(nm).slice(0,27)+' ('+(i++)+')'; return n; }
+const rptFile = (part, tail) => [String((S.meta&&S.meta.project)||'PROJECT'), part, tail].filter(Boolean).join('_')
+  .replace(/[^\w.&-]+/g,'_')+'.xlsx';
+
+function exportPoStatus(rows){
+  if(typeof XLSX==='undefined') return alert('Spreadsheet engine not loaded.');
+  if(!rows.length) return alert('There is nothing to report on.');
+  const head=['RESPONSIBLE','PO NUMBER','PO DESCRIPTION','NUMBER OF EQUIPMENTS','VENDOR','PO STATUS','DOCUMENTS PENDING APPROVAL','REMARKS'];
+  const aoa=[head].concat(rows.map(r=>[r.who, +r.po||r.po, r.desc, r.fam, r.vendor, r.status, r.pend||'-', r.remark]));
+  aoa.push([]);
+  const total=rows.reduce((n,r)=>n+r.pend,0);
+  aoa.push(['','','','','','TOTAL',total,'']);
+  const ws=XLSX.utils.aoa_to_sheet(aoa);
+  ws['!cols']=[{wch:32},{wch:18},{wch:22},{wch:15},{wch:24},{wch:14},{wch:20},{wch:56}];
+  ws['!rows']=aoa.map((r,i)=> i===0? {hpt:44} : {hpt: Math.max(25, Math.min(120, 15*Math.ceil(String(r[7]||'').length/52)))});
+  const F={name:'Aptos Narrow', sz:11};
+  const cell=(bold,wrap,h)=>({font:{...F, bold}, alignment:{horizontal:h||'center', vertical:'center', wrapText:wrap}, border:XBOX()});
+  head.forEach((_,c)=>xput(ws,0,c,cell(true,true)));
+  rows.forEach((r,i)=>{ for(let c=0;c<8;c++) xput(ws,i+1,c, c===6? cell(true,true) : c===7? cell(false,true,'left') : cell(false,true)); });
+  const tr=aoa.length-1;
+  xput(ws,tr,5,{font:{...F,bold:true},alignment:{horizontal:'center',vertical:'center'},border:XBOX('000000','medium')});
+  xput(ws,tr,6,{font:{...F,bold:true},alignment:{horizontal:'center',vertical:'center'},border:XBOX('000000','medium')});
+  const wb=XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, 'PO Status');
+  XLSX.writeFile(wb, rptFile('PO_Status_Report', RP.scope.po==='po'? S.po : ''), {cellStyles:true});
+}
+
+/* ═══ 2 · PROJECT HANDOVER MASTER LIST ══════════════════════════════════════
+   Every document the discipline originates, on its latest revision: open or
+   closed, who it is waiting on, and what is wanted from them.
+     · circulating — with TR engineering, to be reviewed and returned;
+     · back with major or minor comments, or rejected — with the vendor, to
+       resubmit;
+     · never received — with the vendor, to submit;
+     · reviewed without comments, as built or for information — closed.
+   The VDDR status is eGesDoc's own last word on the document (its STATUS
+   column): closed only when eGesDoc has closed it too.  A GA drawing carries
+   its hold points in the remarks.  Priority and NCRs are not in eGesDoc and
+   are left for the reader. */
+const HO_HEAD=['EQUIPMENT TAG','RESPONSIBLE ENGINEER','EQUIPMENT DESCRIPTION','PO No.','VENDOR','DOC. CODE','DOCUMENT NUMBER',
+  'TITLE','DOCUMENT STATUS','VDDR STATUS','PENDING DUE TO APPROVAL','DETAILS LIST OF PENDING ACTIVITIES','PRIORITY','NCR No.','NCR STATUS','REMARKS / COMMENTS'];
+/* The document types the team's handover list carries: the calculations, the
+   GA, detail, transport and nameplate drawings, the spare parts list and the
+   data book index.  Any other type can be ticked in. */
+const HO_SET=['PLG-0003','CAL-0005','PLD-0001','PLD-0003','PLD-0008','PLD-0019','LIS-0016','VDB-0001'];
+function hoTypes(){
+  const v=rptGet('types','ho');
+  return new Set(Array.isArray(v)? v : HO_SET);
+}
+const HO_LETTER={'REVIEWED WITH MAJOR COMMENTS':'B','REVIEWED WITH MINOR COMMENTS':'C','REVIEWED WITHOUT COMMENTS':'F',
+  'FOR INFORMATION':'I','REJECTED':'D','AS BUILT':'AB'};
+const titleCase = s => String(s||'').toLowerCase().replace(/(^|\s)([a-z])/g,(m,a,b)=>a+b.toUpperCase());
+function hoLine(r, m, vend){
+  const d=r.d, st=String(d.status||'NEVER RECEIVED').toUpperCase(), L=d.latest||{};
+  const letter=(String(d.ret||'').match(/^([A-Z]{1,2})\s*-/)||[])[1] || HO_LETTER[st] || '';
+  const verdict=(letter? letter+' - ' : '')+titleCase(st);
+  let open=true, on, det, rem;
+  if(d.circulating){
+    on='TR ENG.'; det='Under review — to be returned to the vendor';
+    const wait=(d.pendingDepts||[]).filter(x=>x.review).map(x=>x.name);
+    rem='Documents under circulation'+(d.stuck==='release'? ' — every review is in, to be released'
+        : wait.length? ' — waiting on '+wait.join(', ') : '');
+  } else if(st==='NEVER RECEIVED'){ on='VENDOR'; det='Never received'; rem='Vendor to submit'; }
+  else if(st==='REVIEWED WITH MAJOR COMMENTS' || st==='REVIEWED WITH MINOR COMMENTS' || st==='REJECTED'){
+    on='VENDOR'; det=verdict; rem='Vendor to resubmit'; }
+  else {
+    open=false; on='NO PENDING'; det=verdict;
+    const c=String(L.comment||'').toUpperCase();
+    rem= c==='FINAL PENDING AS BUILT' ? 'As-built to be submitted by the vendor'
+       : c==='FINAL PENDING NATIVE'   ? 'Native files to be submitted by the vendor'
+       : st==='AS BUILT' ? 'As-built received' : '';
+  }
+  const e=r.hold, pts=livePts(e), o=pts.filter(ptOpen).length;
+  const hp=[e&&e.done? 'Engineering completed' : '', pts.length? (o? o+' open hold point'+(o===1?'':'s') : 'hold points all closed') : '']
+    .filter(Boolean).join(' · ');
+  if(hp) rem=(rem? rem+'. ' : '')+hp;
+  const vddr = !open && String(d.overall||'').toUpperCase().indexOf('CLOS')===0 ? 'CLOSED' : 'OPEN';
+  return { tag:d.xref||'', who:r.who||'', equip:d.equip||'', po:m.po, vendor:vend, code:d.code||'',
+           num:d.client||d.label, title:d.title||'', st:open?'OPEN':'CLOSED', vddr, on, det, rem, open, tr:d.tr };
+}
+function hoRows(models){
+  const out=[], types=hoTypes();
+  models.forEach(m=>{
+    const vend=rptVendor(m.po, m.vendor);
+    let list=m.hand.filter(r=>types.has(r.d.code||'(no code)')).map(r=>hoLine(r,m,vend));
+    if(RP.scope.ho==='eng') list=list.filter(x=>x.who===RP.who);
+    if(RP.openOnly) list=list.filter(x=>x.open);
+    list.sort((a,b)=>(a.tag||'~').localeCompare(b.tag||'~') || a.code.localeCompare(b.code) || a.num.localeCompare(b.num));
+    /* across several orders, one with nothing left open is finished business */
+    if(RP.scope.ho!=='po' && RP.openPos && !list.some(x=>x.open)) return;
+    if(list.length) out.push({m, rows:list});
+  });
+  return out;
+}
+function hoEngineers(models){
+  const n={};
+  models.forEach(m=>m.hand.forEach(r=>{ if(r.who && r.who!==ENG_NA) n[r.who]=(n[r.who]||0)+1; }));
+  return Object.keys(n).sort((a,b)=>a.localeCompare(b));
+}
+async function renderRptHo(){
+  const sc=RP.scope.ho;
+  const models=await rptModels(rptScopePos(sc==='po'?'po':'all'));
+  if(RP.view!=='ho') return;
+  let people=[];
+  if(sc==='eng'){ people=hoEngineers(models); if(people.indexOf(RP.who)<0) RP.who=people[0]||''; }
+  const groups=hoRows(models), all=groups.flatMap(g=>g.rows);
+  /* the document types in scope, to choose from */
+  const types=hoTypes(), tc={}, td={};
+  models.forEach(m=>m.hand.forEach(r=>{
+    if(sc==='eng' && r.who!==RP.who) return;
+    const c=r.d.code||'(no code)'; tc[c]=(tc[c]||0)+1; if(!td[c]) td[c]=r.d.codeDesc||''; }));
+  const codes=Object.keys(tc).sort(), on=codes.filter(c=>types.has(c));
+  const c={ open:all.filter(x=>x.open).length, tr:all.filter(x=>x.on==='TR ENG.').length, ven:all.filter(x=>x.on==='VENDOR').length };
+  const CAP=400, shown=all.slice(0,CAP);
+  $('rpBody').innerHTML=`
+    <div class="rp-opts">
+      <span class="lbl">Scope</span>${rptSeg('rpSc', sc, [['po','This purchase order — '+S.po],['eng','One engineer, every order'],['all',RPT_ALL()]])}
+      ${sc==='eng'? `<select class="rp-sel" id="rpWho" aria-label="Engineer">${people.map(p=>
+        `<option${p===RP.who?' selected':''}>${esc(p)}</option>`).join('')}</select>` : ''}
+      ${sc!=='po'? `<button class="chip${RP.openPos?' on':''}" id="rpOpenPo" title="Leave out purchase orders where every document is closed">Only orders with something open</button>` : ''}
+      <button class="chip${RP.openOnly?' on':''}" id="rpOpen">Open documents only</button>
+    </div>
+    <div class="wk-head">${kpi(all.length,'documents')}${kpi(c.open,'open',c.open?'warn':'')}
+      ${kpi(c.tr,'with TR engineering')}${kpi(c.ven,'with the vendor')}${kpi(all.length-c.open,'closed')}</div>
+    <details class="rp-how rp-types"${RP.typesOpen?' open':''}><summary>Document types — <b>${on.length}</b> of ${codes.length} in the list
+        (${on.reduce((n,c)=>n+tc[c],0).toLocaleString()} of ${codes.reduce((n,c)=>n+tc[c],0).toLocaleString()} documents)</summary>
+      <div class="rp-tb"><button class="chip" data-set="team">The team's handover set</button><button class="chip" data-set="all">Every type</button></div>
+      <div class="rp-tg">${codes.map(c=>`<label title="${esc(td[c])}"><input type="checkbox" data-code="${esc(c)}"${types.has(c)?' checked':''}>
+        <span class="mono">${esc(c)}</span><span class="d">${esc(td[c]||'')}</span><span class="n">${tc[c]}</span></label>`).join('')}</div></details>
+    ${rptVendorBox(groups.map(g=>g.m))}
+    <div class="dt-wrap rp-tbl"><div class="dt-scroll" style="max-height:62vh"><table class="dt rp-ho">
+      <colgroup><col style="width:112px"><col style="width:138px"><col style="width:98px"><col style="width:88px">
+        <col style="width:228px"><col style="width:92px"><col style="width:114px"><col style="width:190px"><col></colgroup>
+      <thead><tr><th>Equipment tag</th><th>Engineer</th><th>PO</th><th>Doc. code</th><th>Document number · title</th>
+        <th>Status</th><th>Pending on</th><th>Details</th><th>Remarks</th></tr></thead>
+      <tbody>${shown.length? shown.map(x=>`<tr data-tr="${esc(x.tr)}" data-po="${esc(x.po)}">
+        <td class="mono">${esc(x.tag||'—')}</td><td>${esc(x.who||'—')}</td><td class="mono">${esc(x.po)}</td><td class="mono nw">${esc(x.code)}</td>
+        <td><div class="mono" style="font-size:11px">${esc(x.num)}</div><div class="rp-sub">${esc(x.title)}</div></td>
+        <td><span class="tag ${x.open?'warn':'ok'}">${x.st}</span></td>
+        <td><span class="rp-on ${x.on==='NO PENDING'?'ok':x.on==='VENDOR'?'ven':'tr'}">${esc(x.on)}</span></td>
+        <td>${esc(x.det)}</td><td class="rp-sub">${esc(x.rem)}</td></tr>`).join('')
+      : `<tr><td colspan="9" class="rp-empty">Nothing to list${RP.openOnly?' — every document is closed':''}.</td></tr>`}</tbody>
+    </table></div></div>
+    ${all.length>CAP? `<div class="rp-note">Showing the first ${CAP} of ${all.length.toLocaleString()} documents — the download has every one.</div>`:''}
+    ${rptHow([
+      ['Which documents','every document '+esc(S.dep)+' originates and '+esc(S.disc||'the discipline')+' reviews, on its latest revision, of the document types ticked above — the team\'s handover set to start with. Void documents are left out.'],
+      ['Document status','<b>CLOSED</b> once reviewed without comments, as built or for information; otherwise <b>OPEN</b>.'],
+      ['Pending due to approval','<b>TR ENG.</b> while it circulates · <b>VENDOR</b> when it came back with comments, was rejected or has never been received · <b>NO PENDING</b> when closed.'],
+      ['VDDR status','eGesDoc\'s own STATUS column: <b>CLOSED</b> only when the document is closed and eGesDoc has closed it too.'],
+      ['Remarks','who a circulating document is still waiting on; as-built or native files still owed; a GA drawing\'s hold points.'],
+      ['Priority, NCR','not in eGesDoc — the columns are there, empty, for you to fill.']])}`;
+  rptWire('rpSc', v=>{ RP.scope.ho=v; renderRptHo(); });
+  if($('rpWho')) $('rpWho').onchange=e=>{ RP.who=e.target.value; renderRptHo(); };
+  $('rpOpen').onclick=()=>{ RP.openOnly=!RP.openOnly; renderRptHo(); };
+  if($('rpOpenPo')) $('rpOpenPo').onclick=()=>{ RP.openPos=!RP.openPos; renderRptHo(); };
+  const tbox=$('rpBody').querySelector('.rp-types');
+  tbox.ontoggle=()=>{ RP.typesOpen=tbox.open; };
+  const setTypes=list=>{ rptPut('types','ho', list); renderRptHo(); };
+  tbox.querySelectorAll('input[data-code]').forEach(cb=>cb.onchange=()=>{
+    const t=hoTypes(); cb.checked? t.add(cb.dataset.code) : t.delete(cb.dataset.code); setTypes([...t]); });
+  tbox.querySelectorAll('[data-set]').forEach(bt=>bt.onclick=()=>setTypes(bt.dataset.set==='all'? [...new Set([...hoTypes(), ...codes])] : HO_SET.slice()));
+  rptWireInputs();
+  $('rpBody').querySelectorAll('tbody tr[data-tr]').forEach(tr=>tr.onclick=()=>{
+    if(tr.dataset.po===S.po) openDoc(tr.dataset.tr); });
+  RP.dl=()=>exportHandover(groups);
+}
+/* the vendor's name as the report writes it, one box per purchase order */
+function rptVendorBox(models){
+  const seen=new Set(), list=models.filter(m=>{ const k=m.vendor||m.po; if(seen.has(k)) return false; seen.add(k); return true; });
+  if(!list.length) return '';
+  return `<details class="rp-how rp-ven"><summary>Vendor names used in the report</summary><div class="rp-vg">${list.map(m=>
+    `<label><input class="rp-in" data-ven="${esc(m.vendor||m.po)}" value="${esc(rptVendor(m.po,m.vendor))}"
+      title="${esc(m.vendor)}" aria-label="Short name for ${esc(m.vendor)}"><small>${esc(vendShort(m.vendor,56))}</small></label>`).join('')}</div></details>`;
+}
+function exportHandover(groups){
+  if(typeof XLSX==='undefined') return alert('Spreadsheet engine not loaded.');
+  if(!groups.length) return alert('There is nothing to report on.');
+  const sc=RP.scope.ho, wb=XLSX.utils.book_new();
+  const sheets = sc==='all' ? [{name:'PROJECT HANDOVER', groups}] : groups.map(g=>({name:g.m.po, groups:[g]}));
+  sheets.forEach(sh=>XLSX.utils.book_append_sheet(wb, hoSheet(sh.groups), xuniq(wb, sh.name)));
+  const tail = sc==='po' ? S.po : sc==='eng' ? RP.who.split(/\s+/)[0] : 'ALL';
+  XLSX.writeFile(wb, rptFile('Handover_Master_List', tail), {cellStyles:true});
+}
+function hoSheet(groups){
+  const rows=groups.flatMap(g=>g.rows);
+  const pos=groups.map(g=>g.m.po), who=[...new Set(rows.map(r=>r.who).filter(Boolean))];
+  const aoa=[];
+  for(let i=0;i<16;i++) aoa.push([]);
+  aoa[0][0]='PROJECT HANDOVER MASTER LIST';
+  const info=[
+    ['PROJECT', String((S.meta&&S.meta.project)||'')],
+    ['PURCHASE ORDER'+(pos.length>1?'S':''), pos.length>4? pos.length+' purchase orders' : groups.map(g=>g.m.po+(g.m.desc?' — '+g.m.desc:'')).join('  ·  ')],
+    ['VENDOR', [...new Set(groups.map(g=>rptVendor(g.m.po,g.m.vendor)))].join(', ')],
+    ['RESPONSIBLE ENGINEER'+(who.length>1?'S':''), who.length>4? who.length+' engineers' : who.join(', ')],
+    ['REPORT AS OF', ((S.meta&&S.meta.asOf)||'—')+'   ·   written '+new Date().toLocaleString()],
+    ['DOCUMENTS', rows.length+' — '+rows.filter(r=>r.open).length+' open, '+rows.filter(r=>!r.open).length+' closed']];
+  info.forEach((x,i)=>{ aoa[6+i][0]=x[0]; aoa[6+i][2]=x[1]; });
+  aoa[14]=HO_HEAD.slice();
+  rows.forEach(r=>aoa.push([r.tag, r.who, r.equip, +r.po||r.po, r.vendor, r.code, r.num, r.title, r.st, r.vddr, r.on, r.det, '', '', '', r.rem]));
+  const ws=XLSX.utils.aoa_to_sheet(aoa);
+  const last=HO_HEAD.length-1, n=aoa.length;
+  ws['!merges']=[{s:{r:0,c:0},e:{r:4,c:last}}]
+    .concat(HO_HEAD.map((_,c)=>({s:{r:14,c},e:{r:15,c}})))
+    .concat(info.map((_,i)=>({s:{r:6+i,c:0},e:{r:6+i,c:1}})))
+    .concat(info.map((_,i)=>({s:{r:6+i,c:2},e:{r:6+i,c:7}})));
+  ws['!cols']=[18,24,32,13,16,11,40,60,13,12,16,38,10,11,11,46].map(w=>({wch:w}));
+  ws['!rows']=aoa.map((r,i)=> i<5? {hpt:15} : i===14? {hpt:46} : i===15? {hpt:18} : i<14? {hpt:16}
+    : {hpt: Math.max(18, Math.min(90, 15*Math.ceil(Math.max(String(r[7]||'').length/62, String(r[15]||'').length/48))))});
+  ws['!autofilter']={ref:XLSX.utils.encode_range({s:{r:14,c:0},e:{r:Math.max(16,n-1),c:last}})};
+  const F={name:'Calibri'};
+  for(let r=0;r<5;r++) for(let c=0;c<=last;c++) xput(ws,r,c,{font:{...F,sz:20,bold:true,color:{rgb:'0B2545'}},
+    alignment:{horizontal:'center',vertical:'center'},border:XBOX('000000','medium')});
+  info.forEach((_,i)=>{ for(let c=0;c<8;c++) xput(ws,6+i,c,{font:{...F,sz:11,bold:c<2,color:{rgb:c<2?'5C6B7A':'0B2545'}},
+    alignment:{vertical:'center',horizontal:'left'},border:{bottom:XB('D3DBE6')}}); });
+  for(let r=14;r<16;r++) for(let c=0;c<=last;c++) xput(ws,r,c,{font:{...F,sz:12,bold:true},fill:{fgColor:{rgb:'D9EAD3'}},
+    alignment:{horizontal:'center',vertical:'center',wrapText:true},border:XBOX('000000','medium')});
+  const tone={ OPEN:['FDECEA','B42318'], CLOSED:['E7F6EE','1B7A4E'], 'NO PENDING':['E7F6EE','1B7A4E'],
+               'TR ENG.':['FDF3E2','9A6414'], VENDOR:['FDECEA','B42318'] };
+  for(let r=16;r<n;r++) for(let c=0;c<=last;c++){
+    const v=String(aoa[r][c]==null?'':aoa[r][c]), t=(c===8||c===9||c===10)? tone[v] : null;
+    xput(ws,r,c,{font:{...F,sz:11,bold:!!t,color:{rgb:t?t[1]:'1A2432'}}, fill: t? {fgColor:{rgb:t[0]}} : undefined,
+      alignment:{horizontal: (c===7||c===11||c===15||c===2)? 'left':'center', vertical:'center', wrapText:true},
+      border:XBOX('BFBFBF')});
+  }
+  return ws;
+}
+
+/* ═══ 3 · HOLD POINT MATRIX ═════════════════════════════════════════════════
+   The equipment of every GA drawing against the departments, as the team
+   kept it by hand: a summary sheet of every tag, then a sheet per engineer
+   with what each department is holding the drawing on — or "Nil".  A drawing
+   whose engineer has marked its engineering completed reads ENGINEERING
+   COMPLETED across the row.  The clip columns say whether the equipment has
+   platform or ladder clip and pipe clip documents of its own. */
+const HM_STD=[['Piping','Piping Design'],['Piping Stress','Piping Support and Stress'],['Process','Process Engineering'],
+  ['Instrumentation','Instrumentation'],['Civil','Civil and Structures'],['Material','Metalurgy'],['F&G','Fire & Gas'],['Vessels','Vessels']];
+const hmUnit = tag => (String(tag||'').match(/^\s*(\d{1,3})\s*-/)||[])[1] || '';
+function hmDepts(gas){
+  const have=new Set((S.depts||[]).map(x=>x.name)), used=new Set();
+  gas.forEach(g=>g.pts.forEach(p=>used.add(p.dept||'')));
+  const cols=HM_STD.filter(([,full])=>have.has(full)||used.has(full)).map(([short,full])=>({short, full}));
+  [...used].filter(u=>!cols.some(c=>c.full===u)).sort().forEach(u=>cols.push({short:u||'No department', full:u}));
+  return cols;
+}
+const hmGaStatus = d => d.circulating ? 'Under review' : titleCase(d.status||'Never received');
+const hmGaShort = d => d.circulating ? 'Under review' : titleCase(STATUS_SHORT[String(d.status).toUpperCase()] || d.status || 'Never received');
+function hmCell(g, col){
+  const mine=g.pts.map((p,i)=>({p,i})).filter(x=>(x.p.dept||'')===col.full);
+  if(!mine.length) return {t:'Nil', open:0};
+  const open=mine.filter(x=>ptOpen(x.p)).length;
+  return { open, closed:mine.length-open,
+    t: mine.map(x=>(x.i+1)+'. '+(ptOpen(x.p)? '' : '[CLOSED] ')+String(x.p.text).trim()).join('\n') };
+}
+async function renderRptHm(){
+  const sc=RP.scope.hm;
+  const models=await rptModels(rptScopePos(sc));
+  if(RP.view!=='hm') return;
+  const gas=models.flatMap(m=>m.ga.map(g=>({...g, m})));
+  gas.sort((a,b)=>(a.d.xref||'~').localeCompare(b.d.xref||'~'));
+  const cols=hmDepts(gas);
+  const open=gas.reduce((n,g)=>n+g.pts.filter(ptOpen).length,0), withOpen=gas.filter(g=>g.pts.some(ptOpen)).length;
+  const done=gas.filter(g=>g.done).length;
+  $('rpBody').innerHTML=`
+    <div class="rp-opts">
+      <span class="lbl">Purchase orders</span>${rptSeg('rpSc', sc, [['po','This purchase order — '+S.po],['all',RPT_ALL()]])}
+    </div>
+    <div class="wk-head">${kpi(gas.length,'GA drawings')}${kpi(withOpen,'with open hold points',withOpen?'warn':'')}
+      ${kpi(open,'open hold points',open?'warn':'')}${kpi(done,'engineering completed')}</div>
+    <div class="dt-wrap rp-tbl"><div class="dt-scroll" style="max-height:64vh"><table class="dt rp-hm">
+      <colgroup><col style="width:112px"><col style="width:140px"><col style="width:130px">${cols.map(()=>'<col style="width:90px">').join('')}<col style="width:76px"><col style="width:76px"></colgroup>
+      <thead><tr><th>Equipment tag</th><th>Engineer</th><th>GA drawing</th>${cols.map(c=>
+        `<th class="c" title="${esc(c.full||'No department')}">${esc(c.short==='Instrumentation'? 'Instrument.' : c.short)}</th>`).join('')}<th class="c">Platform clips</th><th class="c">Piping clips</th></tr></thead>
+      <tbody>${gas.length? gas.map(g=>`<tr data-tr="${esc(g.d.tr)}" data-po="${esc(g.m.po)}">
+        <td class="mono">${esc(g.d.xref||'—')}${sc==='all'?`<div class="rp-sub">${esc(g.m.po)}</div>`:''}</td>
+        <td>${esc(g.who||'not assigned')}</td>
+        <td><span class="tag ${g.d.circulating?'warn':stMeta(g.d.status).cls}" title="${esc(hmGaStatus(g.d))}">${esc(hmGaShort(g.d))}</span><div class="rp-sub">rev ${esc(g.d.rev||'—')}</div></td>
+        ${g.done && !g.pts.some(ptOpen) ? `<td colspan="${cols.length}" class="rp-done">${HOLD_DONE}</td>`
+          : cols.map(c=>{ const x=hmCell(g,c); return `<td class="c">${x.open? `<span class="hp-n open" title="${esc(x.t)}">${x.open} open</span>`
+              : x.closed? `<span class="hp-n closed" title="${esc(x.t)}">closed</span>` : '<span class="rp-nil">Nil</span>'}</td>`; }).join('')}
+        <td class="c">${g.plat?'YES':'<span class="rp-nil">—</span>'}</td><td class="c">${g.pipe?'YES':'<span class="rp-nil">—</span>'}</td></tr>`).join('')
+      : `<tr><td colspan="${cols.length+5}" class="rp-empty">No GA drawings (${HOLD_CODE}) on ${sc==='po'?'this purchase order':'these purchase orders'}.</td></tr>`}</tbody>
+    </table></div></div>
+    ${rptHow([
+      ['Departments','the departments the team tracks — '+HM_STD.map(x=>x[0]===x[1]? x[0] : x[0]+' ('+x[1]+')').join(', ')+' — and any other a hold point names.'],
+      ['A cell','the hold points that department is holding the drawing on, numbered as on its hold list; "Nil" when there are none. In the download the text is in the cell.'],
+      ['Engineering completed','marked by the engineer on the drawing\'s hold points page — eGesDoc has no way to say it.'],
+      ['Platform and piping clips','YES when the equipment has platform or ladder clip documents, or pipe clip documents, of its own (their titles say so).'],
+      ['To change a hold point','click the row — it opens the drawing\'s hold points (on the purchase order that is open).']])}`;
+  rptWire('rpSc', v=>{ RP.scope.hm=v; renderRptHm(); });
+  $('rpBody').querySelectorAll('tbody tr[data-tr]').forEach(tr=>tr.onclick=()=>{
+    if(tr.dataset.po===S.po){ crumbApp('Hold points'); openHoldDoc(tr.dataset.tr,'hold'); } });
+  RP.dl=()=>exportHoldMatrix(gas, cols);
+}
+function exportHoldMatrix(gas, cols){
+  if(typeof XLSX==='undefined') return alert('Spreadsheet engine not loaded.');
+  if(!gas.length) return alert('There are no GA drawings to report on.');
+  const wb=XLSX.utils.book_new(), F={name:'Calibri', sz:11};
+  const head1=['PURCHASE ORDER','UNIT','EQUIPMENT TAG NO','GA DOCUMENT NUMBER','REV','RESPONSIBLE ENGINEER','GA STATUS',
+    'OPEN HOLD POINTS','CLOSED HOLD POINTS','ENGINEERING','PLATFORM CLIPS','PIPING CLIPS'];
+  const a1=[['HOLD POINTS — GENERAL ARRANGEMENT DRAWINGS ('+HOLD_CODE+')'],
+    ['Project '+((S.meta&&S.meta.project)||'')+'  ·  report as of '+((S.meta&&S.meta.asOf)||'—')+'  ·  written '+new Date().toLocaleString()],
+    [], head1];
+  gas.forEach(g=>{ const o=g.pts.filter(ptOpen).length;
+    a1.push([+g.m.po||g.m.po, hmUnit(g.d.xref), g.d.xref||'', g.d.client||g.d.label, g.d.rev||'', g.who||'', hmGaStatus(g.d),
+             o, g.pts.length-o, g.done? 'COMPLETED' : '', g.plat?'YES':'', g.pipe?'YES':'']); });
+  const ws1=XLSX.utils.aoa_to_sheet(a1);
+  ws1['!cols']=[16,7,18,42,6,26,26,10,10,13,10,10].map(w=>({wch:w}));
+  ws1['!merges']=[{s:{r:0,c:0},e:{r:0,c:head1.length-1}},{s:{r:1,c:0},e:{r:1,c:head1.length-1}}];
+  ws1['!autofilter']={ref:XLSX.utils.encode_range({s:{r:3,c:0},e:{r:a1.length-1,c:head1.length-1}})};
+  ws1['!rows']=a1.map((r,i)=>i===0?{hpt:24}:i===3?{hpt:32}:{hpt:18});
+  for(let c=0;c<head1.length;c++){
+    xput(ws1,0,c,{font:{...F,sz:14,bold:true,color:{rgb:'FFFFFF'}},fill:{fgColor:{rgb:'0B2545'}},alignment:{vertical:'center'}});
+    xput(ws1,1,c,{font:{...F,sz:9,italic:true,color:{rgb:'5C6B7A'}}});
+    xput(ws1,3,c,{font:{...F,bold:true},fill:{fgColor:{rgb:'B4C6E7'}},alignment:{horizontal:'center',vertical:'center',wrapText:true},border:XBOX()});
+  }
+  for(let r=4;r<a1.length;r++) for(let c=0;c<head1.length;c++){
+    const v=a1[r][c], hot=(c===7&&v>0), done=(c===9&&v);
+    xput(ws1,r,c,{font:{...F,bold:hot||done,color:{rgb:hot?'B42318':'1A2432'}},fill:done?{fgColor:{rgb:'92D050'}}:undefined,
+      alignment:{horizontal:(c===3||c===5)?'left':'center',vertical:'center'},border:XBOX()});
+  }
+  XLSX.utils.book_append_sheet(wb, ws1, "Equipment Tag No's-Responsible");
+
+  /* a sheet per engineer, the departments across */
+  const by={};
+  gas.forEach(g=>{ const w=g.who && g.who!==ENG_NA ? g.who : 'Not assigned'; (by[w]=by[w]||[]).push(g); });
+  Object.keys(by).sort((a,b)=>(a==='Not assigned')-(b==='Not assigned') || a.localeCompare(b)).forEach(w=>{
+    const list=by[w];
+    const head=['UNIT','EQ. TAG NO','RE','GA REV'].concat(cols.map(c=>c.short===c.full||!c.full? c.short : c.short+'\n('+c.full+')'));
+    const aoa=[head];
+    const merges=[], kinds=[];
+    list.forEach(g=>{
+      const done=g.done && !g.pts.some(ptOpen);
+      const cells=cols.map(c=>hmCell(g,c));
+      aoa.push([hmUnit(g.d.xref), g.d.xref||'', w==='Not assigned'? '' : titleCase(w), g.d.rev||'']
+        .concat(done? [HOLD_DONE].concat(cols.slice(1).map(()=>'')) : cells.map(x=>x.t)));
+      kinds.push(done? 'done' : cells.map(x=>x.open? 'open' : x.closed? 'closed' : 'nil'));
+      if(done && cols.length>1) merges.push({s:{r:aoa.length-1,c:4},e:{r:aoa.length-1,c:3+cols.length}});
+    });
+    const ws=XLSX.utils.aoa_to_sheet(aoa);
+    ws['!merges']=merges;
+    ws['!cols']=[{wch:6},{wch:15},{wch:22},{wch:7}].concat(cols.map(()=>({wch:24})));
+    ws['!rows']=aoa.map((r,i)=>{ if(i===0) return {hpt:34};
+      const lines=Math.max(1,...r.slice(4).map(t=>String(t||'').split('\n').reduce((s,l)=>s+Math.ceil(Math.max(1,l.length)/30),0)));
+      return {hpt:Math.min(300,Math.max(20,lines*14))}; });
+    ws['!autofilter']={ref:XLSX.utils.encode_range({s:{r:0,c:0},e:{r:Math.max(1,aoa.length-1),c:head.length-1}})};
+    head.forEach((_,c)=>xput(ws,0,c,{font:{...F,bold:true},fill:{fgColor:{rgb:'92D050'}},
+      alignment:{horizontal:'center',vertical:'center',wrapText:true},border:XBOX()}));
+    for(let r=1;r<aoa.length;r++){
+      const k=kinds[r-1];
+      for(let c=0;c<head.length;c++){
+        const kk = c<4 ? null : k==='done' ? 'done' : k[c-4];
+        xput(ws,r,c,{font:{...F,bold:kk==='done',color:{rgb: kk==='open'?'C00000' : kk==='closed'?'1B7A4E' : '1A2432'}},
+          fill: kk==='done'? {fgColor:{rgb:'92D050'}} : undefined,
+          alignment:{horizontal: (kk==='open'||kk==='closed')? 'left':'center', vertical:'center', wrapText:true}, border:XBOX()});
+      }
+    }
+    XLSX.utils.book_append_sheet(wb, ws, xuniq(wb, w==='Not assigned'? w : titleCase(w)));
+  });
+  XLSX.writeFile(wb, rptFile('Hold_Point_Matrix', RP.scope.hm==='po'? S.po : 'ALL'), {cellStyles:true});
+}
+function rptDownload(){ if(RP.dl) RP.dl(); }
+window.rptDownload=rptDownload;
+
 /* ── nav ───────────────────────────────────────────────────────────────── */
 
 /* The purchase order's requisition engineer, named on the status page itself
@@ -8598,11 +9347,16 @@ let HP_SEQ = 0;
 const hpId = () => 'hp'+(++HP_SEQ);
 const livePts = e => e ? e.pts.filter(p=>String(p.text||'').trim()) : [];
 const ptOpen = p => p.status!=='CLOSED';
+/* A drawing is on the hold list when it carries a point, or when its engineer
+   has marked the equipment's engineering completed — that mark is the
+   engineer's word, not something eGesDoc can tell, so it is kept here too. */
+const HOLD_DONE = 'ENGINEERING COMPLETED';
+const holdKept = e => !!e && (livePts(e).length>0 || !!e.done);
 
 function holdInit(fromFile){
   const list=fromFile||{};
   return { list, dirty:false, touched:new Set(), del:0, wrote:null, skip:false, didCarry:false,
-           hadSheets: Object.values(list).some(e=>livePts(e).length>0) };
+           hadSheets: Object.values(list).some(holdKept) };
 }
 
 /* The sheet back into hold lists.  The drawing rows carry the number; the
@@ -8636,7 +9390,8 @@ function readHoldSheets(wb, depts){
       const no=g('GA DOCUMENT NUMBER');
       if(no){
         cur={ po, tr:no, label:no, xref:g('EQ. TAG NO'), equip:g('EQUIPMENT NAME'), rev:g('REV'),
-              savedRev:g('REV'), re:g('RESPONSIBLE ENGINEER'), title:'', pts:[] };
+              savedRev:g('REV'), re:g('RESPONSIBLE ENGINEER'), title:'', pts:[],
+              done: g('HOLD POINT').toUpperCase().indexOf(HOLD_DONE)>=0 };
         out[rmKey(po,no)]=cur; continue;
       }
       const text=g('HOLD POINT'); if(!text || !cur) continue;
@@ -8658,7 +9413,7 @@ function holdOf(d, make){
   const k=rmKey(S.po, d.tr);
   let e=S.hold.list[k];
   if(!e && make) e=S.hold.list[k]={ po:S.po, tr:d.tr, label:d.label, xref:'', equip:'', rev:'',
-                                     savedRev:'', re:'', title:'', pts:[] };
+                                     savedRev:'', re:'', title:'', pts:[], done:false };
   if(e){ e.label=d.label; e.xref=d.xref||e.xref; e.equip=d.equip||e.equip;
          e.rev=d.rev||e.rev; e.title=d.title||e.title; }
   return e||null;
@@ -8808,6 +9563,7 @@ function renderHoldList(){
           ${newRev?`<span class="hp-n rev" title="The hold list was last saved against rev ${esc(e.savedRev)}; rev ${esc(d.rev)} has come in since — check whether its open hold points are resolved.">New rev ${esc(d.rev)}</span>`:''}
           ${open?`<span class="hp-n open">${open} open</span>`:''}
           ${closed?`<span class="hp-n closed">${closed} closed</span>`:''}
+          ${e && e.done?'<span class="hp-n done">Engineering completed</span>':''}
           ${pts.length?'':'<span class="hp-n none">No hold points</span>'}
           <span class="go">${pts.length?'Change':'Add'} &#8594;</span>
         </div>
@@ -8828,7 +9584,7 @@ function renderHoldList(){
 function renderHoldCarry(){
   const box=$('hpCarry'), H=S.hold;
   const show = H && !H.hadSheets && !H.didCarry && !H.skip && gaDocs().length &&
-               !Object.values(H.list).some(e=>livePts(e).length);
+               !Object.values(H.list).some(holdKept);
   if(!show){ if(!(H && H.carryMsg)) { box.style.display='none'; box.innerHTML=''; }
              else { box.style.display=''; box.innerHTML=`<div class="tx"><p>${H.carryMsg}</p></div>`; }
              return; }
@@ -8862,9 +9618,9 @@ function carryInto(ctx){
   if(ctx.engList) S.eng.list = Object.keys(S.eng.list||{}).length ? S.eng.list : ctx.engList;
   if(S.hold){
     Object.entries(ctx.hold||{}).forEach(([k,e])=>{
-      const have=S.hold.list[k]; if(have && livePts(have).length) return;
-      const n=livePts(e).length; if(!n) return;
-      S.hold.list[k]=e; nhd++; nhp+=n;
+      const have=S.hold.list[k]; if(holdKept(have)) return;
+      if(!holdKept(e)) return;
+      S.hold.list[k]=e; nhd++; nhp+=livePts(e).length;
     });
     S.hold.didCarry=true;
   }
@@ -8950,7 +9706,18 @@ function renderHoldDoc(){
         <div class="h">${LOCK_SVG}${who===ENG_NA? 'Marked N/A against this document in the register' :
           "The document's own responsible engineer"}${who && who!==ENG_NA? '' :
           ' — change it under I am managing → Assign engineers'}.</div></div>
-    </div></div>`;
+    </div>
+    <label class="hp-donebar${e.done?' on':''}" id="heDoneBar">
+      <input type="checkbox" id="heDone"${e.done?' checked':''}>
+      <span class="sw" aria-hidden="true"></span>
+      <span class="tx"><b>Engineering completed</b> for this equipment
+        <small>The engineer's call — eGesDoc cannot tell. The hold point matrix then shows the equipment as
+          ${HOLD_DONE}.</small></span></label></div>`;
+  $('heDone').onchange=ev=>{
+    e.done=ev.target.checked;
+    $('heDoneBar').classList.toggle('on', e.done);
+    holdTouch('done\u0001'+d.tr);
+  };
   renderHoldRows();
 }
 function holdDepts(){ return (S.depts||[]).map(x=>x.name); }
@@ -9047,7 +9814,7 @@ function poDescOf(po){
 }
 function holdSheet(po){
   const docsBy={}; if(po===S.po) gaDocs().forEach(d=>{ docsBy[d.tr]=d; });
-  const list=Object.values(S.hold.list).filter(e=>e.po===po && livePts(e).length).map(e=>{
+  const list=Object.values(S.hold.list).filter(e=>e.po===po && holdKept(e)).map(e=>{
     const d=docsBy[e.tr]; if(d) holdOf(d);
     return { e, who: d? holdWho(d,e) : entryWho(e) };
   }).sort((a,b)=>(a.e.xref||'').localeCompare(b.e.xref||'') || a.e.label.localeCompare(b.e.label));
@@ -9055,20 +9822,21 @@ function holdSheet(po){
   const used=new Set(); list.forEach(x=>livePts(x.e).forEach(p=>used.add(p.dept||HOLD_NODEPT)));
   const deps=[...used].sort((a,b)=>{ const ia=order.indexOf(a), ib=order.indexOf(b);
     return (ia<0?999:ia)-(ib<0?999:ib) || a.localeCompare(b); });
-  const c=holdCounts(list.map(x=>x.e)), desc=poDescOf(po);
+  const c=holdCounts(list.map(x=>x.e)), desc=poDescOf(po), nDone=list.filter(x=>x.e.done).length;
   const head=HP_COLS.map(x=>x[0]).concat(deps);
   const aoa=[
     ['HOLD LIST — GENERAL ARRANGEMENT DRAWINGS ('+HOLD_CODE+')'],
     ['PURCHASE ORDER '+po+(desc? ' — '+desc : '')],
     ['Report as of '+((S.meta&&S.meta.asOf)||'—')+'  ·  written '+new Date().toLocaleString()+'  ·  '+
       c.docs+' drawing'+(c.docs===1?'':'s')+', '+c.pts+' hold point'+(c.pts===1?'':'s')+
-      ' — '+c.open+' open, '+c.closed+' closed'],
+      ' — '+c.open+' open, '+c.closed+' closed'+(nDone? '  ·  '+nDone+' marked engineering completed' : '')],
     [], head];
   const kind=[];
   list.forEach((x,i)=>{
     const e=x.e, pts=livePts(e), sr=i+1, open=pts.filter(ptOpen).length;
     aoa.push([sr, e.xref||'', e.equip||'', e.label, e.rev||'', x.who, '',
-      pts.length+' hold point'+(pts.length===1?'':'s')+' — '+(open? open+' open' : 'all closed'), '',
+      [e.done? HOLD_DONE : '', pts.length? pts.length+' hold point'+(pts.length===1?'':'s')+' — '+(open? open+' open' : 'all closed') : '']
+        .filter(Boolean).join('  ·  '), '',
       ...deps.map(dp=>{ const mine=pts.filter(p=>(p.dept||HOLD_NODEPT)===dp); if(!mine.length) return '';
         const o=mine.filter(ptOpen).length; return o? o+' OPEN' : 'CLOSED'; })]);
     kind.push('doc');
@@ -9125,7 +9893,7 @@ function holdIntoBook(wb){
     if(wb.Workbook && Array.isArray(wb.Workbook.Sheets) && wb.Workbook.Sheets.length>i) wb.Workbook.Sheets.splice(i,1);
   }
   if(!S.hold) return [];
-  const pos=[...new Set(Object.values(S.hold.list).filter(e=>livePts(e).length).map(e=>e.po))].sort();
+  const pos=[...new Set(Object.values(S.hold.list).filter(holdKept).map(e=>e.po))].sort();
   pos.forEach(po=>XLSX.utils.book_append_sheet(wb, holdSheet(po), holdSheetName(po)));
   return pos;
 }
@@ -9134,7 +9902,7 @@ function holdIntoBook(wb){
 function holdWritten(fname){
   if(!S.hold) return;
   S.hold.dirty=false; S.hold.touched=new Set(); S.hold.del=0; S.hold.wrote=fname;
-  Object.values(S.hold.list).forEach(e=>{ if(livePts(e).length) e.savedRev=e.rev; });
+  Object.values(S.hold.list).forEach(e=>{ if(holdKept(e)) e.savedRev=e.rev; });
   paintHoldSave();
   if(CUR==='hold') renderHoldList();
 }
@@ -9649,7 +10417,10 @@ const ICO={
   globe  :_svg('<circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4"/><path d="M12 2.8a14 14 0 0 1 0 18.4 14 14 0 0 1 0-18.4z"/>'),
   list   :_svg('<path d="M9 6.2h12M9 12h12M9 17.8h12"/><path d="M4.2 6.2h.01M4.2 12h.01M4.2 17.8h.01"/>'),
   hold   :_svg('<path d="M5.5 21V3.6"/><path d="M5.5 4.2h12.2l-2.7 4.6 2.7 4.6H5.5"/>'),
-  gantt  :_svg('<path d="M3 3.5v17h18"/><rect x="6" y="6" width="7.5" height="3.2" rx="1"/><rect x="10" y="11" width="9" height="3.2" rx="1"/><rect x="8" y="16" width="5.5" height="3.2" rx="1"/>')
+  gantt  :_svg('<path d="M3 3.5v17h18"/><rect x="6" y="6" width="7.5" height="3.2" rx="1"/><rect x="10" y="11" width="9" height="3.2" rx="1"/><rect x="8" y="16" width="5.5" height="3.2" rx="1"/>'),
+  clip   :_svg('<rect x="4.5" y="4" width="15" height="17.5" rx="2.2"/><path d="M9 4V2.8h6V4"/><rect x="9" y="2.8" width="6" height="3" rx="1"/><path d="M8.4 12.6l2.4 2.4 4.8-4.8"/>'),
+  box    :_svg('<rect x="2.8" y="3.6" width="18.4" height="5" rx="1.3"/><path d="M4.6 8.6v10a2 2 0 0 0 2 2h10.8a2 2 0 0 0 2-2v-10"/><path d="M9.6 12.6h4.8"/>'),
+  matrix :_svg('<rect x="3" y="3.5" width="18" height="17" rx="2.2"/><path d="M3 9h18M3 14.6h18M9 3.5v17M15 3.5v17"/>')
 };
 
 /* ── the groups on the home page, and the order each role reads them in ──── */
@@ -9698,6 +10469,9 @@ function homeApps(){
   const openA=stA.total-stA.totals.without, openB=stB.total-stB.totals.without;
   let perf=null;
   try{ perf=perfAgg(cyclesFor(halfBase('A'),'tr')); }catch(e){ perf=null; }
+  /* the documents the engineers hold here that are still to be approved */
+  let pendHere=0;
+  try{ pendHere=engDocs().filter(d=>String(d.status).toUpperCase()!==RPT_DONE && !isNA(docWhoOf(d))).length; }catch(e){ pendHere=0; }
 
   return [
     /* ── take action ───────────────────────────────────────────────────── */
@@ -9752,7 +10526,14 @@ function homeApps(){
      open:()=>openOverview('A','perf')},
     {g:'see', id:'vdr',      ic:ICO.doc,     n:null,
      t:'Vendor document status', d:'The client-format report',
-     open:()=>{ crumbApp('Vendor document status'); openVdr(); }}
+     open:()=>{ crumbApp('Vendor document status'); openVdr(); }},
+    /* the reports the team used to put together by hand */
+    {g:'see', id:'rpo',      ic:ICO.clip,    n:pendHere,
+     t:'PO status by engineer', d:'Pending approval, every order', open:()=>openRpt('po')},
+    {g:'see', id:'rho',      ic:ICO.box,     n:null,
+     t:'Project handover list', d:'Every document, open or closed', open:()=>openRpt('ho')},
+    {g:'see', id:'rhm',      ic:ICO.matrix,  n:gaDocs().length,
+     t:'Hold point matrix',   d:'Equipment against departments', open:()=>openRpt('hm')}
   ];
 }
 
@@ -11199,13 +11980,13 @@ function go(s){
     if(S.eng && S.eng.dirty && S.fileBytes)
       setTimeout(()=>downloadRegister(null,{silent:true, title:'Saving your engineer changes'}),0);
   }
-  ['upload','filter','home','work','load','dash','progress','eng','engload','action','doc','hold','holded','tl','report','basket','vdr','crsl','crs']
+  ['upload','filter','home','work','load','dash','progress','eng','engload','action','doc','hold','holded','tl','report','basket','vdr','rpt','crsl','crs']
     .forEach(x=>$('sc-'+x).classList.toggle('on',x===s));
   CUR=s;
   window.scrollTo(0,0);
   if(s==='filter'||s==='upload') $('crumbs').innerHTML='';
   /* the way home is in the header on every page that has one to go back to */
-  $('btn-home').classList.toggle('on', ['work','load','dash','progress','eng','engload','action','doc','hold','holded','tl','report','basket','vdr','crsl','crs'].indexOf(s)>=0);
+  $('btn-home').classList.toggle('on', ['work','load','dash','progress','eng','engload','action','doc','hold','holded','tl','report','basket','vdr','rpt','crsl','crs'].indexOf(s)>=0);
   /* the sheet strip belongs to the status page only */
   $('sheettabs').classList.toggle('on', s==='dash');
   /* the backdrop belongs to the screens before any data is on screen */
@@ -11297,7 +12078,10 @@ const tmHomeMgr = () => tmTabs(true)+tmScope(true)+
     ${tmTile('progress','Check progress','Against an earlier export',null,{cap:1})}</div>
   <div class="tm-gh">Reports</div><div class="tm-tiles">
     ${tmTile('perf','Review performance','Against the 15-day rule','51%')}
-    ${tmTile('vdr','Vendor document status','The client-format report',null,{cap:1})}</div>`;
+    ${tmTile('vdr','Vendor document status','The client-format report',null,{cap:1})}
+    ${tmTile('rpo','PO status by engineer','Pending approval, every order',128,{cap:1})}
+    ${tmTile('rho','Project handover list','Every document, open or closed',null,{cap:1})}
+    ${tmTile('rhm','Hold point matrix','Equipment against departments',64,{cap:1})}</div>`;
 const ENG = [['210-D-005','H2 RICH GAS COMPRESSOR KO DRUM',14,'RAMESH GUNASEKAR'],['210-D-016A','REFORMATE SPLITTER REBOILER',11,'PULIPATI V. P. R. GOPAL','×2 identical'],
   ['210-D-016B','<span style="color:#8A97A6">counted on 210-D-016A</span>',11,'PULIPATI V. P. R. GOPAL'],['210-D-012','FUEL GAS K.O. DRUM',12,'RAMESH GUNASEKAR'],
   ['200-D-021A','FEED DRUMS',9,'PULIPATI V. P. R. GOPAL','×4 identical'],['430-D-005','CONDENSATE DRUM',7,'RAJESH OWAIYAR'],['150-D-012','SEPARATOR',6,'NAVEENKUMAR PONNUSAMY']];
@@ -11420,6 +12204,81 @@ const tmProg = done => done
       <div class="tm-drop" data-t="drop" style="width:100%;height:120px;margin:0"><b>Drop the earlier Consolidated Status .xlsx here</b><small>or click to browse</small></div></div>
     <div class="tm-file" data-t="file" style="left:330px;top:210px"><span class="x">XLSX</span>CONSOLIDATED_STATUS-10745-9_22_2026.xlsx</div>`;
 
+/* the manager's reports, in miniature */
+const TM_RPO=[['PULIPATI V. P. R. GOPAL','1074503271','LOW WEIGHT PRESSURE VESSELS',10,'OPEN',21],['PULIPATI V. P. R. GOPAL','1074503280','COLUMNS',3,'CLOSED',0],
+  ['RAJESH OWAIYAR','1074503271','LOW WEIGHT PRESSURE VESSELS',2,'OPEN',9],['RAMESH GUNASEKAR','1074503271','LOW WEIGHT PRESSURE VESSELS',9,'OPEN',16],
+  ['RAMESH GUNASEKAR','1074503290','REACTORS',1,'OPEN',4]];
+const tmRptBar = (t, pill) => `<div class="tm-pb"><span class="bk">←</span><span class="t">${t}</span><span class="fl"></span>
+  ${pill?'<span class="tm-pill">🎓 How it works</span>':''}<span class="sc">1074503271 · 133 - VES</span><span class="tm-bp" data-t="dl">⤓ Download as Excel</span></div>`;
+const tmRpo = () => tmRptBar('PO status by engineer',1)+`
+  <div class="tm-opts"><span class="lb">Purchase orders</span><span class="tm-sg" data-t="scope"><span class="on">Every PO of 133 - VES</span><span>This purchase order</span></span></div>
+  <div class="tm-kpis"><div class="tm-kpi"><b>3</b><small>engineers</small></div><div class="tm-kpi"><b>3</b><small>purchase orders</small></div>
+    <div class="tm-kpi"><b>2</b><small>still open</small></div><div class="tm-kpi"><b data-t="tot">50</b><small>documents pending approval</small></div></div>
+  <div class="tm-rt">${'<div class="r h" style="grid-template-columns:1.5fr .9fr 1.4fr .5fr 1fr .6fr .6fr 1.6fr"><span>Responsible</span><span>PO</span><span>Description</span><span>Equip.</span><span>Vendor</span><span>Status</span><span>Pending</span><span>Remarks</span></div>'+
+    TM_RPO.map((r,i)=>`<div class="r" style="grid-template-columns:1.5fr .9fr 1.4fr .5fr 1fr .6fr .6fr 1.6fr"><b style="font-size:9px">${r[0]}</b><span class="tm-mono">${r[1]}</span>
+      <span style="font-size:8.5px">${r[2]}</span><span>${r[3]}</span><span class="tm-in"${i===0?' data-t="ven"':''}><span${i===0?' data-t="vent"':''}>${i===1?'Bergama':'Bergama'}</span></span>
+      <span><span class="tm-st ${r[4]==='OPEN'?'o':'c'}">${r[4]}</span></span><b${i===0?' data-t="pend"':''}>${r[5]||'–'}</b>
+      <span class="tm-in"${i===0?' data-t="rem"':''}><span${i===0?' data-t="remt"':''} class="${i===0?'ph':''}">${i===0?'Add a remark':''}</span></span></div>`).join('')}
+    <div class="r tot" style="grid-template-columns:1.5fr .9fr 1.4fr .5fr 1fr .6fr .6fr 1.6fr"><span></span><span></span><span></span><span></span><span></span><span>TOTAL</span><span>50</span><span></span></div></div>`;
+const tmRpoXl = () => `<div class="tm-xl"><div class="tb">▦ 10745_PO_Status_Report.xlsx</div>
+  <div class="tm-xg" style="grid-template-columns:150px 80px 140px 60px 90px 60px 70px 1fr"><div class="h">RESPONSIBLE</div><div class="h">PO NUMBER</div><div class="h">PO DESCRIPTION</div>
+    <div class="h">NUMBER OF EQUIPMENTS</div><div class="h">VENDOR</div><div class="h">PO STATUS</div><div class="h">DOCUMENTS PENDING APPROVAL</div><div class="h">REMARKS</div>
+    ${TM_RPO.map((r,i)=>`<div>${r[0]}</div><div>${r[1]}</div><div>${r[2]}</div><div>${r[3]}</div><div>Bergama</div><div>${r[4]}</div><div><b>${r[5]||'-'}</b></div>
+      <div style="justify-content:flex-start">${i===0?'All pending documents will be closed by November.':''}</div>`).join('')}
+    <div style="grid-column:6;border:2px solid #000"><b>TOTAL</b></div><div style="border:2px solid #000"><b>50</b></div></div>
+  <div class="tabs"><span class="on" data-t="sheet">PO Status</span></div></div>
+  <div class="tm-note blue">The same layout the team used to type by hand — the figures straight from the report, the remarks from you.</div>`;
+const TM_HO=[['210-D-005','CAL-0005','…210-D-005-V-0001','MECHANICAL CALCULATIONS','OPEN','TR ENG.','Under review — to be returned','Waiting on Piping Design'],
+  ['210-D-005','PLG-0003','…210-D-005-V-0002','GENERAL ARRANGEMENT','OPEN','VENDOR','C - Reviewed with minor comments','Vendor to resubmit · 2 open hold points'],
+  ['210-D-005','PLD-0001','…210-D-005-V-0003','DETAILED DRAWINGS','CLOSED','NO PENDING','F - Reviewed without comments',''],
+  ['210-D-012','PLD-0019','…210-D-012-V-0007','NAMEPLATE DRAWINGS','OPEN','VENDOR','Never received','Vendor to submit'],
+  ['210-D-012','LIS-0016','…210-D-012-V-0009','SPARE PARTS LIST','CLOSED','NO PENDING','F - Reviewed without comments','As-built to be submitted by the vendor']];
+const tmHoTone = v => v==='OPEN'||v==='VENDOR' ? 'v' : v==='TR ENG.' ? 'o' : 'c';
+const tmRho = () => tmRptBar('Project handover master list',1)+`
+  <div class="tm-opts"><span class="lb">Scope</span><span class="tm-sg" data-t="scope"><span class="on" data-t="sc1">This purchase order</span><span data-t="sc2">One engineer, every order</span><span>Every PO of 133 - VES</span></span>
+    <span class="tm-bg">Open documents only</span></div>
+  <div class="tm-types" data-t="types">Document types — <b style="color:#2563EB">8</b> of 21 in the list<div class="g">${
+    [['PLG-0003',1],['CAL-0005',1],['PLD-0001',1],['PLD-0003',1],['PLD-0008',1],['PLD-0019',1],['LIS-0016',1],['VDB-0001',1],['LIS-0017',0],['PRC-0010',0],['CER-0002',0],['DOS-0001',0]]
+      .map(([c,k])=>`<span><i class="${k?'k':''}"></i><b class="tm-mono">${c}</b></span>`).join('')}</div></div>
+  <div class="tm-rt">${'<div class="r h" style="grid-template-columns:.8fr .7fr 1.7fr .6fr .7fr 1.3fr 1.4fr"><span>Tag</span><span>Code</span><span>Document · title</span><span>Status</span><span>Pending on</span><span>Details</span><span>Remarks</span></div>'+
+    TM_HO.map((r,i)=>`<div class="r" style="grid-template-columns:.8fr .7fr 1.7fr .6fr .7fr 1.3fr 1.4fr"${i===1?' data-t="row"':''}><span class="tm-mono">${r[0]}</span><span class="tm-mono">${r[1]}</span>
+      <span style="font-size:8.5px"><b class="tm-mono" style="font-size:8.5px">${r[2]}</b><br>${r[3]}</span><span><span class="tm-st ${tmHoTone(r[4])}">${r[4]}</span></span>
+      <span><span class="tm-st ${tmHoTone(r[5])}">${r[5]}</span></span><span style="font-size:8.5px">${r[6]}</span><span style="font-size:8.5px;color:#5C6B7A">${r[7]}</span></div>`).join('')}</div>`;
+const tmRhoXl = () => `<div class="tm-xl"><div class="tb">▦ 10745_Handover_Master_List_1074503271.xlsx</div>
+  <div style="height:34px;display:grid;place-items:center;font-size:15px;font-weight:800;color:#0B2545;border-bottom:2px solid #000">PROJECT HANDOVER MASTER LIST</div>
+  <div style="padding:5px 8px;font-size:8.5px;color:#5C6B7A;line-height:1.6">PROJECT <b style="color:#0B2545">10745</b> · PURCHASE ORDER <b style="color:#0B2545">1074503271 — LOW WEIGHT PRESSURE VESSELS</b> · VENDOR <b style="color:#0B2545">Bergama</b></div>
+  <div class="tm-xg ho" style="grid-template-columns:62px 92px 54px 112px 50px 50px 58px 112px 38px 38px 1fr">${['EQUIPMENT TAG','RESPONSIBLE ENGINEER','DOC. CODE','DOCUMENT NUMBER','DOCUMENT STATUS','VDDR STATUS','PENDING DUE TO APPROVAL','DETAILS','PRIORITY','NCR No.','REMARKS / COMMENTS']
+      .map((h,i)=>`<div class="h g2"${i===8||i===9?' data-t="ncr"':''}>${h}</div>`).join('')}
+    ${TM_HO.map(r=>`<div>${r[0]}</div><div>RAMESH GUNASEKAR</div><div>${r[1]}</div><div>${r[2]}</div><div class="${tmHoTone(r[4])}">${r[4]}</div>
+      <div class="${r[4]==='CLOSED'?'c':'v'}">${r[4]==='CLOSED'?'CLOSED':'OPEN'}</div><div class="${tmHoTone(r[5])}">${r[5]}</div><div>${r[6]}</div><div></div><div></div><div style="justify-content:flex-start">${r[7]}</div>`).join('')}</div>
+  <div class="tabs"><span class="on" data-t="sheet">1074503271</span></div></div>
+  <div class="tm-note blue" style="width:640px">Priority and NCR are not in eGesDoc: the columns are there, empty, for you to fill.</div>`;
+const tmHoldDone = () => `<div class="tm-pb"><span class="bk">←</span><span class="t">Hold points</span><span class="fl"></span>
+    <span class="tm-bg">Open document</span><span class="tm-bp">⤓ Download register</span></div>
+  <div class="tm-pb" style="display:block"><b style="font-size:13px;color:#0B2545">1074503271-150-D-006-V-0024</b>
+    <div style="font-size:9.5px;color:#5C6B7A;margin-top:3px">150-D-006 · WASH WATER SURGE DRUM · rev 2 · Responsible engineer <b style="color:#0B2545">RAMESH GUNASEKAR</b> 🔒</div>
+    <div class="tm-done" data-t="sw"><span class="sw"></span><span><b style="color:#0B2545">Engineering completed</b> for this equipment
+      <small style="display:block;color:#5C6B7A;font-size:9px">The engineer's call — the hold point matrix then shows ENGINEERING COMPLETED.</small></span></div></div>
+  <div class="tm-save" data-t="save"><span class="dt"></span><span class="tx"><b>You have updated the hold list.</b> The report does not have it yet:
+    click <b>Download register</b> to update the report.</span><span class="tm-bp">⤓ Download register</span></div>`;
+const TM_HM_D=['Piping','Piping Stress','Process','Instrument.','Civil','Material','F&G','Vessels'];
+const TM_HM=[['150-D-006','RAMESH G.','Under review',[0,0,0,0,'1 open',0,0,'2 open']],['150-D-008','PULIPATI V.','Minor comments',[0,0,0,0,0,0,0,'1 open']],
+  ['150-D-011','RAJESH O.','No comments','done'],['210-D-005','RAMESH G.','No comments',[0,0,'closed',0,0,0,0,0]],['210-D-012','RAMESH G.','No comments',[0,0,0,0,0,0,0,0]]];
+const tmRhm = () => tmRptBar('Hold point matrix',1)+`
+  <div class="tm-kpis"><div class="tm-kpi"><b>64</b><small>GA drawings</small></div><div class="tm-kpi"><b>2</b><small>with open hold points</small></div>
+    <div class="tm-kpi"><b>4</b><small>open hold points</small></div><div class="tm-kpi"><b>1</b><small>engineering completed</small></div></div>
+  <div class="tm-rt">${`<div class="r h" style="grid-template-columns:.9fr .9fr 1fr repeat(8,.62fr)"><span>Tag</span><span>Engineer</span><span>GA drawing</span>${TM_HM_D.map(d=>`<span style="text-align:center">${d}</span>`).join('')}</div>`+
+    TM_HM.map((r,i)=>`<div class="r" style="grid-template-columns:.9fr .9fr 1fr repeat(8,.62fr)"><span class="tm-mono">${r[0]}</span><span style="font-size:9px">${r[1]}</span><span style="font-size:9px">${r[2]}</span>${
+      r[3]==='done' ? '<span class="tm-mxd" data-t="done">ENGINEERING COMPLETED</span>'
+      : r[3].map((c,j)=>`<span style="text-align:center"${i===0&&j===7?' data-t="cell"':''}>${c? `<span class="tm-st ${c==='closed'?'c':'o'}">${c}</span>` : '<span style="color:#A5B1BE">Nil</span>'}</span>`).join('')}</div>`).join('')}</div>`;
+const tmRhmXl = () => `<div class="tm-xl"><div class="tb">▦ 10745_Hold_Point_Matrix_1074503271.xlsx</div>
+  <div class="tm-xg mx" style="grid-template-columns:38px 70px 100px 40px repeat(8,1fr)">${['UNIT','EQ. TAG NO','RE','GA REV'].concat(TM_HM_D).map(h=>`<div class="h g3">${h}</div>`).join('')}
+    <div>150</div><div>150-D-006</div><div>Ramesh Gunasekar</div><div>02</div><div>Nil</div><div>Nil</div><div>Nil</div><div>Nil</div><div class="red">1. Saddle bolt holes…</div><div>Nil</div><div>Nil</div><div class="red">2. Nozzle N3…<br>3. Lifting lug…</div>
+    <div>150</div><div>150-D-011</div><div>Ramesh Gunasekar</div><div>03</div><div class="dn" style="grid-column:span 8">ENGINEERING COMPLETED</div>
+    <div>210</div><div>210-D-012</div><div>Ramesh Gunasekar</div><div>01</div>${TM_HM_D.map(()=>'<div>Nil</div>').join('')}</div>
+  <div class="tabs"><span>Equipment Tag No's-Responsible</span><span class="on" data-t="sheet">Ramesh Gunasekar</span><span>Pulipati V. P. R. Gopal</span><span>Rajesh Owaiyar</span></div></div>
+  <div class="tm-note blue" style="width:640px">A summary sheet of every GA drawing's equipment, then a sheet per engineer — the departments across, the hold point text in the cell.</div>`;
+
 const TM_SCR = {
   files: ()=>`<div class="tm-lp" style="background:#E9EEF4"></div><div class="tm-win2"><div class="tb">📁 Downloads</div>
     <div class="side"><div>⭐ Quick access</div><div>🖥 Desktop</div><div class="on">⬇ Downloads</div><div>📄 Documents</div></div>
@@ -11494,7 +12353,14 @@ const TM_SCR = {
   tl: ()=>tmBar('Home / <b>Critical document timeline</b>')+`<div class="tm-s">${tmTl()}</div>`,
   vdr: ()=>tmBar('Home / <b>Vendor document status</b>')+`<div class="tm-s">${tmVdr()}</div>`,
   prog: ()=>tmBar('Home / <b>Check progress</b>')+`<div class="tm-s">${tmProg(false)}</div>`,
-  progOut: ()=>tmBar('Home / <b>Check progress</b>')+`<div class="tm-s">${tmProg(true)}</div>`
+  progOut: ()=>tmBar('Home / <b>Check progress</b>')+`<div class="tm-s">${tmProg(true)}</div>`,
+  rpo: ()=>tmBar('Home / <b>PO status by engineer</b>')+`<div class="tm-s">${tmRpo()}</div>`,
+  rpoXl: ()=>tmBar('')+`<div class="tm-s" style="padding-top:20px">${tmRpoXl()}</div>`,
+  rho: ()=>tmBar('Home / <b>Project handover master list</b>')+`<div class="tm-s">${tmRho()}</div>`,
+  rhoXl: ()=>tmBar('')+`<div class="tm-s" style="padding-top:14px">${tmRhoXl()}</div>`,
+  holdDone: ()=>tmBar('Home / Hold points / <b>…150-D-006-V-0024</b>')+`<div class="tm-s">${tmHoldDone()}</div>`,
+  rhm: ()=>tmBar('Home / <b>Hold point matrix</b>')+`<div class="tm-s">${tmRhm()}</div>`,
+  rhmXl: ()=>tmBar('')+`<div class="tm-s" style="padding-top:14px">${tmRhmXl()}</div>`
 };
 
 /* ── the tutorials ──────────────────────────────────────────────────────────
@@ -11628,6 +12494,43 @@ const TUT = {
       {s:'progOut', at:'kpis', t:'What changed', p:'Documents closed in the period, progress then and now, and what is still outstanding.'},
       {s:'progOut', at:'moves', t:'Where it moved', p:'Closed, moved forward, new revisions, new documents, moved back — each one listed underneath.'},
       {s:'progOut', at:'dlc', click:1, t:'Download the comparison', p:'Everything that moved, as an Excel file.'}
+    ]},
+  rpo: { g:'mgr', ic:()=>ICO.clip, t:'Make the PO status report', d:'Per engineer and order: equipment, documents pending approval, PO status.',
+    can:()=>!!(S.docs&&S.docs.length), go:()=>{ setRole('mgr'); openRpt('po'); },
+    steps:[
+      {s:'homeMgr', at:'rpo', click:1, t:'Open PO status by engineer', p:'Under I am managing → Reports.'},
+      {s:'rpo', at:'scope', t:'Every purchase order at once', p:'One row per engineer and purchase order, across every order of your department. "This purchase order" keeps to the one open.'},
+      {s:'rpo', at:'pend', t:'Pending approval, worked out', p:'The documents each engineer holds that have not come back reviewed without comments. The order is CLOSED for them once nothing is pending.'},
+      {s:'rpo', at:'ven', click:1, t:'The vendor\'s name, your way', p:'Type the short name the report should use. It is remembered, for every order of that vendor.',
+       fx:[['add','ven','focus'],['type','vent','Bergama Industry']]},
+      {s:'rpo', at:'rem', click:1, t:'Add your remarks', p:'The one thing eGesDoc cannot know. Typed here, kept for next week.',
+       fx:[['add','rem','focus'],['rm','remt','ph'],['type','remt','Closing by mid November']]},
+      {s:'rpo', at:'dl', click:1, t:'Download as Excel', p:'Press Download as Excel.'},
+      {s:'rpoXl', at:'sheet', t:'The report, in the team\'s layout', p:'The same columns as the sheet that used to be typed by hand, with the total underneath.'}
+    ]},
+  rho: { g:'mgr', ic:()=>ICO.box, t:'Make the project handover master list', d:'Every document, open or closed — who it is waiting on, and why.',
+    can:()=>!!(S.docs&&S.docs.length), go:()=>{ setRole('mgr'); openRpt('ho'); },
+    steps:[
+      {s:'homeMgr', at:'rho', click:1, t:'Open Project handover list', p:'Under I am managing → Reports.'},
+      {s:'rho', at:'scope', t:'Choose the scope', p:'This purchase order; one engineer, with a sheet for each of their orders; or every order of your department in one sheet.',
+       fx:[['rm','sc1','on'],['add','sc2','on']]},
+      {s:'rho', at:'types', click:1, t:'The document types in the list', p:'The team\'s handover set is ticked to start with: calculations, GA, detail, transport and nameplate drawings, spare parts and the data book index. Tick any other.',
+       fx:[['add','types','on']]},
+      {s:'rho', at:'row', t:'Every document, its state', p:'OPEN or CLOSED, and who it is pending on: TR ENG. while it circulates, the VENDOR when it came back with comments or never arrived.',
+       tip:'A GA drawing carries its open hold points in the remarks.'},
+      {s:'rho', at:'dl', click:1, t:'Download as Excel', p:'Press Download as Excel.'},
+      {s:'rhoXl', at:'ncr', t:'The handover list layout', p:'Title, header, one row per document, the status columns coloured. Priority and NCR are left empty for you.'}
+    ]},
+  rhm: { g:'mgr', ic:()=>ICO.matrix, t:'Make the hold point matrix', d:'Every GA drawing\'s equipment against the departments, with its hold points.',
+    can:()=>!!(S.docs&&S.docs.length), go:()=>{ setRole('mgr'); openRpt('hm'); },
+    steps:[
+      {s:'holdDone', at:'sw', click:1, t:'Mark engineering completed', p:'When the engineering of an equipment is done, its engineer says so on the drawing\'s hold points page. eGesDoc cannot tell.',
+       fx:[['add','sw','on'],['add','save','on']], tip:'Then Download register, so the report keeps it — exactly as for a hold point.'},
+      {s:'homeMgr', at:'rhm', click:1, t:'Open Hold point matrix', p:'Under I am managing → Reports.'},
+      {s:'rhm', at:'cell', t:'A column per department', p:'Each cell is what that department is holding the drawing on — or Nil.'},
+      {s:'rhm', at:'done', t:'Engineering completed', p:'A drawing marked completed reads so across the row.'},
+      {s:'rhm', at:'dl', click:1, t:'Download as Excel', p:'Press Download as Excel.'},
+      {s:'rhmXl', at:'sheet', t:'A sheet per engineer', p:'A summary of every GA drawing\'s equipment first, then each engineer\'s equipment with the hold point text in the department\'s column.'}
     ]}
 };
 
@@ -11641,7 +12544,8 @@ function tuPaintHints(){
   document.querySelectorAll('.tu-hint[data-tut],.tu-pill[data-tut]').forEach(e=>e.classList.toggle('new', !s.has(e.dataset.tut)));
 }
 /* the home-page tile of a feature carries a cap for its tutorial */
-const TU_TILE = { mine:'mine', hold:'hold', assign:'assign', load:'workload', tl:'timeline', vdr:'vdr', progress:'progress' };
+const TU_TILE = { mine:'mine', hold:'hold', assign:'assign', load:'workload', tl:'timeline', vdr:'vdr', progress:'progress',
+                  rpo:'rpo', rho:'rho', rhm:'rhm' };
 function tuTileHint(id){
   const k=TU_TILE[id]; if(!k || !TUT[k]) return '';
   return `<span class="tu-hint" data-tut="${k}" role="button" title="" aria-label="How it works: ${esc(TUT[k].t)}">${TU_CAP}

@@ -307,6 +307,12 @@
              'department and set ' + k('Open') + ' or ' + k('Closed') + '. Then press ' + k('Download register') +
              ': the report gets a sheet per purchase order, ' + k('PO 1234 HOLD List') + '. Load that file next time — or carry ' +
              'it into the next eGesDoc report — and the hold lists come back, on every new revision.' },
+        { q: 'Can MERIDIAM make the PO status, handover and hold point reports?',
+          a: 'Yes — under ' + k('I am managing') + ' → Reports: ' + k('PO status by engineer') + ' (equipment held and documents ' +
+             'pending approval, per engineer and purchase order), ' + k('Project handover list') + ' (every document, open or ' +
+             'closed, and who it is pending on — for this order, one engineer or every order) and ' + k('Hold point matrix') +
+             ' (each GA drawing\'s equipment against the departments). Each downloads as Excel in the layout the team used. ' +
+             'Remarks and vendor names are typed on the page and remembered; priority and NCR columns are left for you.' },
         { q: 'How do I see when critical documents were due and received?',
           a: 'Under ' + k('I am managing') + ', open ' + k('Critical document timeline') + '. GA drawings (PLG-0003) and ' +
              'mechanical calculations (CAL-0005) are shown as a Gantt: click a type to see its documents batch by batch — the ' +
