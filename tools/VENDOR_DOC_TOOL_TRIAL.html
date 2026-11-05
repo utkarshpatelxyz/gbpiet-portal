@@ -9178,38 +9178,48 @@ async function downloadRegister(after, opts){
   await yieldPaint();
   try{
     /* Read the styles too, or the colour coding, column widths and date
-       formats are gone from every column we never touched. */
-    const wb=XLSX.read(S.fileBytes,{type:'array',cellStyles:true});
+       formats are gone from every column we never touched.
+       Read it dense — one array per row — because a sparse sheet keeps every
+       cell as a key of one object, and the browser cannot enumerate an object
+       with that many keys: a register of 88,000 rows × 115 columns (10 million
+       cells) failed inside the reader with "Too many properties to enumerate",
+       which the reader swallows, leaving no sheet at all.  The cells' display
+       text is not needed to write them back, so it is not built. */
+    const wb=XLSX.read(S.fileBytes,{type:'array',cellStyles:true,dense:true,cellText:false});
     const ws=wb.Sheets[wb.SheetNames[0]];
+    if(!ws || !ws['!ref'])
+      throw new Error('the report could not be read back to add the engineers to it. '+
+        'Reload the Consolidated Status file and try again.');
     wrStep('Keeping every fill, width and date format from the original.', 12);
     await yieldPaint();
 
     /* The reader hands a fill back raw — {patternType, fgColor} — while the
        writer expects it under .fill, so an untranslated style is silently
        dropped.  Only the cells that actually carry a fill are touched. */
-    const keys=Object.keys(ws);
     let kept=0;
-    for(let i=0;i<keys.length;i+=40000){
-      const end=Math.min(i+40000, keys.length);
-      for(let j=i;j<end;j++){
-        const k=keys[j];
-        if(k.charCodeAt(0)===33) continue;                 // '!'
-        const c=ws[k], st=c&&c.s;
-        if(!st || !st.patternType || st.patternType==='none') continue;
-        c.s={fill:{patternType:st.patternType, fgColor:st.fgColor}};
-        /* a banner cell may carry a fill and no value; SheetJS drops a cell
-           with nothing in it, taking the fill with it */
-        if(c.v===undefined){ c.t='s'; c.v=''; }
-        kept++;
+    for(let i=0;i<ws.length;i+=5000){
+      const end=Math.min(i+5000, ws.length);
+      for(let r=i;r<end;r++){
+        const row=ws[r]; if(!row) continue;
+        for(let k=0;k<row.length;k++){
+          const c=row[k], st=c&&c.s;
+          if(!st || !st.patternType || st.patternType==='none') continue;
+          c.s={fill:{patternType:st.patternType, fgColor:st.fgColor}};
+          /* a banner cell may carry a fill and no value; SheetJS drops a cell
+             with nothing in it, taking the fill with it */
+          if(c.v===undefined){ c.t='s'; c.v=''; }
+          kept++;
+        }
       }
-      wrStep(null, 12+(end/keys.length)*28, kept.toLocaleString()+' formatted cells kept');
+      wrStep(null, 12+(end/ws.length)*28, kept.toLocaleString()+' formatted cells kept');
       await yieldPaint();
     }
 
     const rg=XLSX.utils.decode_range(ws['!ref']);
-    const cell=(r,c)=>ws[XLSX.utils.encode_cell({r,c})];
-    const put=(r,c,v)=>{ const k=XLSX.utils.encode_cell({r,c});
-      if(v) ws[k]={t:'s',v:String(v)}; else delete ws[k]; };
+    const cell=(r,c)=>{ const row=ws[r]; return row? row[c] : undefined; };
+    const put=(r,c,v)=>{
+      if(v){ (ws[r]||(ws[r]=[]))[c]={t:'s',v:String(v)}; }
+      else if(ws[r]) delete ws[r][c]; };
 
     /* reuse the columns if this register already has them */
     const hdr={}; for(let c=rg.s.c;c<=rg.e.c;c++){ const k=cell(3,c); if(k&&k.v) hdr[String(k.v).trim()]=c; }
